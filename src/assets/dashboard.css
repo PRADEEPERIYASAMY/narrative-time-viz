@@ -1,0 +1,511 @@
+/*
+ * Narrative Time dashboard, after Apple's Human Interface Guidelines:
+ * system type, a toolbar with a segmented control, an inset grouped
+ * sidebar, a large title, solid cards with hairline borders, a popup
+ * button with a menu-style list, and thin overlay-style scrollbars.
+ * Dash loads this file automatically (src/assets/).
+ *
+ * Stability rules (Weeks 13-14): nothing changes size, weight, or position
+ * on hover; the page always reserves its scrollbar gutter, so switching
+ * views never shifts the layout sideways; the chart stays on screen
+ * (dimmed) while a new one loads, instead of collapsing.
+ *
+ * Chart colours are not set here: orange = the past, blue = the future,
+ * as in every report figure (src/viz/style.py).
+ */
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Roboto, sans-serif;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --label: #1d1d1f;
+  --label-2: #6e6e73;
+  --label-3: #8e8e93;
+  --hairline: #e3e3e8;
+  --border: #d2d2d7;
+  --track: #e8e8ed;
+  --pressed: #dcdce1;
+  --accent: #0071e3;
+  --accent-pressed: #0062c4;
+  --green: #34c759;
+  --past: #eb6834;
+  --future: #2a78d6;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 12px 32px rgba(0, 0, 0, 0.18);
+
+  /* Dash 4 component tokens */
+  --Dash-Spacing: 4px;
+  --Dash-Fill-Interactive-Strong: var(--accent);
+  --Dash-Fill-Interactive-Weak: #e8f1fd;
+  --Dash-Fill-Inverse-Strong: var(--card);
+  --Dash-Fill-Inverse-strong: var(--card);
+  --Dash-Fill-Disabled: transparent;
+  --Dash-Stroke-Strong: var(--border);
+  --Dash-Text-Strong: var(--label);
+  --Dash-Text-Weak: var(--label-2);
+  --Dash-Text-Disabled: var(--label-3);
+  --Dash-Shading-Strong: rgba(0, 0, 0, 0.14);
+  --Dash-Shading-Weak: rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  /* always reserve the scrollbar's room: views of different heights
+     never shift the page sideways */
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--label);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- scrollbars: thin, rounded, no arrows (macOS overlay style) ------- */
+
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+  background-clip: padding-box;
+  min-height: 40px;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(0, 0, 0, 0.38); }
+::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.25) transparent; }
+}
+
+/* ---- toolbar ---------------------------------------------------------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  padding: 0 24px;
+  background: #fbfbfd;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.app-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.app-sub { font-size: 12px; color: var(--label-2); }
+
+.toolbar .segmented { width: 440px; }
+.toolbar .menu { justify-self: end; }
+
+/* ---- segmented control ------------------------------------------------
+ * Dash 4 renders each option as
+ *   label.dash-options-list-option[.selected] > span(input) + span(text)
+ * Every state has the same size and weight; only fill and shadow change.
+ */
+
+.segmented {
+  display: flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--track);
+}
+
+.segmented .dash-options-list-option {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--label);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+/* Dash colours a hovered option blue; a segmented control doesn't */
+.segmented .dash-options-list-option:not(:has(input[disabled])):hover,
+.segmented .dash-options-list-option:not(:has(input[disabled])):focus-within { color: var(--label); }
+
+.segmented .dash-options-list-option:not(.selected):active { background: var(--pressed); }
+
+.segmented .dash-options-list-option.selected {
+  background: var(--card);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* hairline dividers between unselected neighbours */
+.segmented .dash-options-list-option + .dash-options-list-option::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 7px;
+  bottom: 7px;
+  border-left: 1px solid #c7c7cc;
+}
+.segmented .dash-options-list-option.selected::before,
+.segmented .dash-options-list-option.selected + .dash-options-list-option::before { border-left-color: transparent; }
+
+.segmented .dash-options-list-option-wrapper {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.segmented .dash-options-list-option-text { padding: 0; }
+.segmented .dash-options-list-option:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.35); }
+
+.sidebar .segmented .dash-options-list-option { font-size: 12.5px; padding: 0 6px; }
+
+/* an option that doesn't apply to this novel (paragraph scale where the
+   transcription lost its paragraphs) */
+.segmented .dash-options-list-option:has(input:disabled) { color: var(--label-3); }
+
+/* ---- buttons and the Export menu ------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: default;
+  list-style: none;
+  user-select: none;
+}
+
+.button:active, .menu[open] .button { background: var(--accent-pressed); }
+.button::-webkit-details-marker { display: none; }
+.chevron { font-size: 11px; transform: translateY(-2px); }
+
+.menu { position: relative; }
+
+.menu-items {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 250px;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow-pop);
+}
+
+.menu-heading { padding: 4px 9px 5px; font-size: 12px; font-weight: 600; color: var(--label-3); }
+
+.menu-item {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--label);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: default;
+}
+
+.menu-item:hover { background: var(--accent); color: #ffffff; }
+
+/* ---- layout ----------------------------------------------------------- */
+
+.body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---- sidebar: inset grouped sections ---------------------------------- */
+
+.sidebar {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* on short screens the sidebar scrolls with the page, never on its own */
+@media (max-height: 820px) {
+  .sidebar { position: static; }
+}
+
+.group-title {
+  padding: 0 12px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label-2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.group-body {
+  padding: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.group-footer { padding: 6px 12px 0; font-size: 12px; color: var(--label-3); }
+
+.note p { margin: 0 2px 10px; font-size: 13px; color: var(--label-2); }
+.note p:last-child { margin-bottom: 2px; }
+
+/* ---- the novel picker: a popup button and a menu-style list ----------- */
+
+.dash-dropdown.novel-picker {
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  color: var(--label);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.dash-dropdown.novel-picker:focus,
+.dash-dropdown.novel-picker[data-state="open"] {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25);
+}
+
+.dash-dropdown.novel-picker .dash-dropdown-trigger { padding: 0 10px 0 12px; min-height: 32px; }
+.dash-dropdown.novel-picker .dash-dropdown-trigger-icon { color: var(--label-2); fill: var(--label-2); }
+
+/* the open list is rendered at the end of the page (a popover), so it is
+   styled globally */
+.dash-dropdown-content {
+  z-index: 50;
+  width: max(var(--radix-popover-trigger-width), 400px);
+  max-height: min(380px, calc(100vh - 140px)) !important;
+  margin-top: 4px;
+  padding: 0 5px 5px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-dropdown-search-container {
+  position: static;
+  flex: none;
+  margin: 5px 0 4px;
+  padding: 0 8px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--track);
+}
+
+.dash-dropdown-search-container:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25);
+}
+
+.dash-dropdown-search {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--label);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.dash-dropdown-search-icon { color: var(--label-3); }
+
+.dash-dropdown-options {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dash-dropdown-option {
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 5px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--label);
+  font-size: 13.5px;
+  line-height: 1.3;
+  cursor: default;
+}
+
+.dash-dropdown-option:not(:has(input[disabled])):hover,
+.dash-dropdown-option:not(:has(input[disabled])):focus-within {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dash-dropdown-option[aria-selected="true"] { font-weight: 600; }
+
+/* ---- switches (iOS style): text left, switch right --------------------- */
+
+.switches { display: flex; flex-direction: column; }
+
+.switches .dash-options-list-option {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  margin: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: var(--label);
+  font-size: 14px;
+  cursor: default;
+}
+
+.switches .dash-options-list-option:not(:has(input[disabled])):hover,
+.switches .dash-options-list-option:not(:has(input[disabled])):focus-within { color: var(--label); }
+
+.switches .dash-options-list-option + .dash-options-list-option { border-top: 1px solid var(--hairline); }
+.switches .dash-options-list-option-wrapper { display: flex; }
+
+.switches input.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 26px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--track);
+  cursor: default;
+  transition: background 0.2s ease;
+}
+
+.switches input.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.switches input.switch:checked { background: var(--green); }
+.switches input.switch:checked::after { transform: translateX(16px); }
+.switches input.switch:focus-visible { outline: 3px solid rgba(0, 113, 227, 0.35); outline-offset: 2px; }
+
+/* ---- content ---------------------------------------------------------- */
+
+.hero { padding: 2px 2px 0; }
+
+.large-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.byline { margin-top: 4px; font-size: 17px; color: var(--label-2); }
+.subtitle { margin: 10px 0 0; font-size: 15px; color: var(--label-2); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 22px 0 18px;
+}
+
+.stat {
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-caption { margin-top: 2px; font-size: 12.5px; color: var(--label-2); }
+.stat-accent .stat-value { color: var(--accent); }
+.stat-past .stat-value { color: var(--past); }
+.stat-future .stat-value { color: var(--future); }
+
+.card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.chart-card { padding: 12px 8px 4px; min-height: 420px; overflow: hidden; }
+
+.footnote { margin: 14px 2px 32px; font-size: 12.5px; color: var(--label-3); }
+
+/* ---- smaller windows -------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .toolbar { grid-template-columns: 1fr auto; height: auto; padding: 10px 16px; row-gap: 10px; }
+  .toolbar .segmented { grid-column: 1 / -1; grid-row: 2; width: auto; }
+  .body { grid-template-columns: 1fr; padding: 16px; }
+  .sidebar { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
