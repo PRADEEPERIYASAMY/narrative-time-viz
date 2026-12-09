@@ -22,6 +22,42 @@ JUMP_CATEGORIES = {"forward_jump"}
 ABSOLUTE_CATEGORIES = {"calendar_date", "year", "holiday", "clock_time"}
 EXCERPT_CHARS = 180
 _MONTH_WORD = re.compile(r"\b(?:" + "|".join(m.lower() for m in temporal_markers.MONTHS) + r")\b")
+# quotation marks open dialogue; an apostrophe-led line is a quotation in
+# the single-quote editions
+_QUOTE = re.compile(r"[\"“”‘]|^\s*'")
+
+
+def is_dialogue(text: str) -> bool:
+    """True if a sentence carries a quotation (a character speaking)."""
+    return bool(_QUOTE.search(text or ""))
+
+
+_SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "is", "of", "on", "or", "the", "to"}
+
+
+def _title_case(text: str) -> str:
+    """Title case for the corpus's ALL-CAPS headers; other titles kept as given."""
+    if text != text.upper():
+        return text
+    words = text.lower().split()
+    return " ".join(w if i and w in _SMALL else w[:1].upper() + w[1:] for i, w in enumerate(words))
+
+
+def pretty_title(title: str) -> str:
+    """A reader's title from the corpus header: no subtitle, volume note, or
+    'Complete' ("PRIDE AND PREJUDICE: A NOVEL. IN THREE VOLUMES." -> "Pride
+    and Prejudice"; "The Loyalists, Vol. 1-3, An Historical Novel" -> "The
+    Loyalists")."""
+    t = re.split(r"\s*(?:[:;]|,\s*(?:or|vol|v)\b|\bvol\.|\s-\s|\s+or,|\.\s+an?\s+(?:novel|tale)\b)",
+                 title, maxsplit=1, flags=re.I)[0]
+    t = re.sub(r",?\s*complete$|\.$", "", t.strip(), flags=re.I).strip()
+    return _title_case(t or title)
+
+
+def pretty_author(author: str) -> str:
+    author = re.sub(r"\s*<[^>]*>", "", author or "").strip()
+    author = re.sub(r"\s*\([^)]*$", "", author)  # a parenthesis the metadata cut off
+    return _title_case(author)
 
 
 def connect(db_path=config.DB_PATH) -> sqlite3.Connection:
@@ -44,10 +80,11 @@ def _excerpt(text: str) -> str:
     return text if len(text) <= EXCERPT_CHARS else text[:EXCERPT_CHARS].rsplit(" ", 1)[0] + " ..."
 
 
-def load_timeline(conn, filename: str, min_confidence: float = 0.8) -> dict:
+def load_timeline(conn, filename: str, min_confidence: float = 0.8, narration_only: bool = False) -> dict:
     """Everything the timeline view needs for one novel. Flashbacks and
     flash-forwards below min_confidence are left out as discrete events
-    (they stay in the density curves of the Phase 2 figures)."""
+    (they stay in the density curves of the Phase 2 figures).
+    narration_only: scene story time from cues outside quotation only."""
     novel = conn.execute(
         "SELECT id, title, author, year, word_count FROM novels WHERE filename = ?", (filename,)).fetchone()
     if novel is None:
@@ -82,7 +119,7 @@ def load_timeline(conn, filename: str, min_confidence: float = 0.8) -> dict:
         """SELECT gu.start_word, p.page_number FROM granularity_units gu JOIN pages p ON p.id = gu.ref_id
            WHERE gu.novel_id = ? AND gu.level = 'page' ORDER BY gu.start_word""", (nid,))]
 
-    _add_story_time(conn, nid, scenes)
+    _add_story_time(conn, nid, scenes, narration_only)
 
     events = []
     for r in conn.execute(
@@ -98,7 +135,8 @@ def load_timeline(conn, filename: str, min_confidence: float = 0.8) -> dict:
             lane, label = r["event_type"], ", ".join(d.get("cue_phrases", [])) or "no cue phrase"
         else:
             cues = list(zip(d.get("phrases", []), d.get("categories", [])))
-            for lane, group in (("jump", JUMP_CATEGORIES), ("absolute", ABSOLUTE_CATEGORIES)):
+            # lane is read after the loop: the first group with a cue wins
+            for lane, group in (("jump", JUMP_CATEGORIES), ("absolute", ABSOLUTE_CATEGORIES)):  # noqa: B007
                 picked = [p for p, c in cues if c in group]
                 if picked:
                     label = ", ".join(picked)
@@ -114,7 +152,7 @@ def load_timeline(conn, filename: str, min_confidence: float = 0.8) -> dict:
             "events": events, "min_confidence": min_confidence}
 
 
-def _add_story_time(conn, nid: int, scenes: list[dict]) -> None:
+def _add_story_time(conn, nid: int, scenes: list[dict], narration_only: bool = False) -> None:
     """Story time each scene's cues state, read two ways.
 
     The engine's stated_elapsed_days adds up every date advance in reading
@@ -123,14 +161,20 @@ def _add_story_time(conn, nid: int, scenes: list[dict]) -> None:
     again at 5 June, so the chain counts overlapping weeks twice. The
     timeline instead uses the scene's dated span (earliest to latest date
     in it, same-year assumption) plus its forward-jump cues with a stated
-    quantity ("two years later")."""
+    quantity ("two years later").
+
+    narration_only leaves out cues inside quotation, where characters talk
+    about other times (Weeks 9-10); the scene labels are the engine's and
+    are not affected."""
     starts = [s["start_word"] for s in scenes]
-    dates = [[] for _ in scenes]
+    dates = [[] for _ in scenes]  # the dates that count toward story time
+    all_dates = [[] for _ in scenes]  # every date, for labelling
     cue_days = [[] for _ in scenes]
     cues = [Counter() for _ in scenes]  # for labelling the opening scene
     for r in conn.execute(
-            """SELECT gc.word_position, te.detail, te.duration_modifier FROM temporal_events te
+            """SELECT gc.word_position, te.detail, te.duration_modifier, s.text FROM temporal_events te
                JOIN granularity_comparison gc ON gc.event_id = te.id
+               LEFT JOIN sentences s ON s.id = te.sentence_id
                WHERE te.novel_id = ? AND te.event_type = 'explicit_marker'
                ORDER BY gc.word_position""", (nid,)):
         i = bisect_right(starts, r["word_position"]) - 1
@@ -142,12 +186,16 @@ def _add_story_time(conn, nid: int, scenes: list[dict]) -> None:
             cues[i]["jump"] += cat == "forward_jump"
             cues[i]["sequence"] += cat == "sequence"
             cues[i]["anchor"] += temporal_markers.CATEGORY_TIER.get(cat) in ("absolute", "position")
+        counts = not (narration_only and is_dialogue(r["text"]))
         for phrase, cat in zip(d["phrases"], d["categories"]):
             if cat == "calendar_date":
                 # surfaces are stored lowercased; months match case-sensitively
                 restored = _MONTH_WORD.sub(lambda m: m.group(0).capitalize(), phrase)
-                dates[i] += [t.month_day for t in temporal_markers.find_time_refs(restored) if t.month_day]
-            elif cat == "forward_jump":
+                found = [t.month_day for t in temporal_markers.find_time_refs(restored) if t.month_day]
+                all_dates[i] += found
+                if counts:
+                    dates[i] += found
+            elif cat == "forward_jump" and counts:
                 cue_days[i] += [(phrase, m.delta_days) for m in temporal_markers.find_marker_spans(phrase)
                                 if m.delta_days]
     for s, ds, quantified in zip(scenes, dates, cue_days):
@@ -161,7 +209,7 @@ def _add_story_time(conn, nid: int, scenes: list[dict]) -> None:
     # The engine logs a scene's label on its boundary event, and the
     # opening scene has none. Label it here from its own cues, by the
     # engine's rule (scene_duration.duration_label).
-    for s, ds, c in zip(scenes, dates, cues):
+    for s, ds, c in zip(scenes, all_dates, cues):
         if s["label"] == "opening":
             advances = scene_duration.date_movements(ds).count("advance")
             s["label"] = scene_duration.duration_label(c["jump"] + advances, c["iterative"], c["sequence"],
@@ -181,12 +229,12 @@ def _passages(conn, nid: int) -> list[dict]:
            FROM granularity_units WHERE novel_id = ? AND level = 'passage' ORDER BY start_word""", (nid,))]
 
 
-def load_pace(conn, filename: str) -> dict:
+def load_pace(conn, filename: str, narration_only: bool = False) -> dict:
     """The pace/density plot's data: every scene's discourse length and the
     story time its cues state (from load_timeline), and, per 10-sentence
     passage, how densely the text marks time and how densely it narrates
     habitually."""
-    data = load_timeline(conn, filename)
+    data = load_timeline(conn, filename, narration_only=narration_only)
     nid = conn.execute("SELECT id FROM novels WHERE filename = ?", (filename,)).fetchone()[0]
     passages = _passages(conn, nid)
     iterative = sorted(r[0] for r in conn.execute(

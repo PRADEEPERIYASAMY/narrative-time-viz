@@ -32,7 +32,6 @@ import csv
 import json
 import re
 import sqlite3
-import statistics as st
 from collections import Counter, defaultdict
 
 import matplotlib
@@ -47,6 +46,7 @@ from statsmodels.stats.multitest import multipletests  # noqa: E402
 from statsmodels.stats.proportion import proportion_confint  # noqa: E402
 
 from . import config  # noqa: E402
+from .viz.data import is_dialogue  # noqa: E402
 from .viz.style import AXIS, BLUE, GRID, INK, INK2, MUTED, ORANGE, SURFACE  # noqa: E402
 
 OUT_JSON = config.ROOT / "reports" / "data" / "gender_time.json"
@@ -56,9 +56,6 @@ FIG = config.ROOT / "reports" / "figures" / "weeks-11-12"
 MEASURES = {"frequency": "iterative cues", "seasonal": "seasonal cues"}
 RNG = np.random.default_rng(1847)
 
-# quotation marks open dialogue; an apostrophe-led line is a quotation in
-# the single-quote editions
-_QUOTE = re.compile(r"[\"“”‘]|^\s*'")
 _FIRST_PERSON = re.compile(r"\b(?:I|me|my|myself)\b")
 
 FAMILIES = {
@@ -94,7 +91,7 @@ def novel_table(conn) -> pd.DataFrame:
         r = rows.get(nid)
         if r is None:
             continue
-        q = bool(_QUOTE.search(text))
+        q = is_dialogue(text)
         quoted[sid] = q
         r["words"] += tokens or 0
         r["sentences"] += 1
@@ -328,7 +325,7 @@ def fig_narration(df: pd.DataFrame):
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.2), constrained_layout=True, sharey=True)
     for ax, where in zip(axes, ("narration", "dialogue")):
         col = f"frequency_{where}_per_10k"
-        for i, (g, color, name) in enumerate([(1, ORANGE, "women"), (0, BLUE, "men")]):
+        for i, (g, color) in enumerate([(1, ORANGE), (0, BLUE)]):
             v = df.loc[df.female == g, col].dropna()
             ax.plot(i + RNG.uniform(-0.15, 0.15, len(v)), v, "o", ms=5, color=color, alpha=0.75,
                     markeredgecolor=SURFACE, markeredgewidth=1)
