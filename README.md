@@ -25,7 +25,13 @@ three of the SOW's views (timeline, pace/density, flashback map) for any of
 the 91 novels, with SVG/PDF/PNG export, and publication figures for 9
 novels are in `reports/figures/phase3/`. The gender difference in
 iterative and seasonal time (Weeks 9-10) has been tested to journal
-standard (`python -m src.analyze_gender_time`). See the
+standard (`python -m src.analyze_gender_time`). Phase 4 (deep analysis
+and documentation) is two-thirds done: ten representative novels are fully
+analysed with final visualizations ([`docs/case_studies.md`](docs/case_studies.md),
+`reports/figures/phase4/`), the flashback detector has been audited by hand,
+and the methodology document is in complete draft
+([`docs/methodology.md`](docs/methodology.md)); the final versions come in
+Week 15. See the
 biweekly reports for the full write-up (architecture diagrams, corpus-wide
 analysis, findings, and open items for review):
 [`reports/weeks-01-02.md`](reports/weeks-01-02.md),
@@ -33,7 +39,8 @@ analysis, findings, and open items for review):
 [`reports/weeks-05-06.md`](reports/weeks-05-06.md),
 [`reports/weeks-07-08.md`](reports/weeks-07-08.md),
 [`reports/weeks-09-10.md`](reports/weeks-09-10.md),
-[`reports/weeks-11-12.md`](reports/weeks-11-12.md).
+[`reports/weeks-11-12.md`](reports/weeks-11-12.md),
+[`reports/weeks-13-14.md`](reports/weeks-13-14.md).
 
 ## Corpus source correction
 
@@ -115,17 +122,32 @@ src/
                            they survive at a chosen scale
     style.py              the shared, validated palette
   dashboard.py        Phase 3 interactive dashboard (Plotly Dash): pick a
-                       novel and a view (3 tabs), zoom/pan, export SVG/PDF/PNG
+                       novel and a view, zoom/pan, export SVG/PDF/PNG
+  assets/dashboard.css  its styles, after Apple's Human Interface Guidelines
   export_figures.py   batch publication export -> reports/figures/phase3/
   analyze_gender_time.py  the gender difference in iterative and seasonal
                        time, tested to journal standard (effect sizes,
                        count models with controls, permutation, stability,
                        the precision audit)
+  analyze_pace.py     Phase 4: the pace trend across the century, with
+                       robustness tests (narration only, pooled, controls,
+                       leave one decade out)
+  deep_analysis.py    Phase 4: the ten deep-analysis novels -- corpus
+                       profiles, final figures, and the hand audit of the
+                       flashback detector
+docs/
+  methodology.md      the SOW's methodology document: approach, each
+                       detector and its limitations (with measured
+                       precision), reproduction, future work
+  case_studies.md     the ten novels, analysed and checked against the text
 tests/
   test_preprocess.py  unit tests against fixtures matching the real file format
   test_temporal.py    unit tests for every Phase 2 detector and the
                        granularity comparison
   test_viz.py         unit tests for the Phase 3 data layer and all three views
+  test_phase4.py      unit tests for narration-only story time, the pace
+                       measures, the ten-novel set, and audit scoring
+ruff.toml             lint settings (python -m ruff check src tests)
 reports/
   weeks-01-02.md       biweekly report: Phase 1 pipeline, corpus-wide analysis
   weeks-03-04.md       biweekly report: GitHub publish, Phase 2 kickoff
@@ -137,6 +159,9 @@ reports/
   weeks-11-12.md       biweekly report: Phase 3 complete (pace/density plot,
                         flashback map, publication figures), the gender
                         finding tested to journal standard
+  weeks-13-14.md       biweekly report: Phase 4 -- ten novels analysed, the
+                        flashback audit, the pace trend tested, the
+                        methodology drafted
   data/novel_stats.csv full per-novel data (all 100 novels, all extracted fields)
   data/temporal_novel_stats.csv     per-novel temporal measures (91 novels)
   data/temporal_corpus_summary.json corpus-level temporal findings
@@ -145,6 +170,10 @@ reports/
   figures/phase2/      current Phase 2 figures (PNG) + interactive/ (HTML)
   data/gender_time*.{json,csv}      the gender analysis, overall and per novel
   data/gender_precision_audit.csv   130 hand-checked cue hits behind it
+  data/pace_trend.json, pace_by_novel.csv   the pace trend and its tests
+  data/deep_analysis*.{json,csv}    the ten novels' profiles and audit scores
+  data/flashback_audit.csv          75 hand-judged flashback/flash-forward detections
+  figures/phase4/      final figures for the ten novels (3 views, SVG/PDF/PNG)
   figures/phase3/      dashboard screenshots + exports of all three views (SVG/PDF/PNG)
   figures/weeks-NN-NN/ each report's own figures, as of its run
 ```
@@ -261,12 +290,37 @@ python -m src.export_figures --novel 1862.txt       # any novel, repeatable
 python -m src.export_figures --all                  # all 91
 ```
 
-The dashboard reads `corpus.db` read-only. Pick a novel and a view
-(timeline, pace & density, flashback map), set the flashback confidence
-threshold, the timeline's event lanes, or the scale the flashback map judges
-survival at; zoom by dragging, double-click to reset, and export the current
-view at publication size. Static export uses Kaleido, which needs a local
+The dashboard reads `corpus.db` read-only. Its layout follows Apple's
+Human Interface Guidelines (styles in `src/assets/dashboard.css`):
+- **Toolbar:** a segmented control chooses the view (timeline, pace &
+  density, flashback map), and the Export menu saves the current view at
+  publication size.
+- **Sidebar:** pick a novel (type to search), set the flashback
+  confidence, and set the view's own options: the timeline's event lanes,
+  or the scale the flashback map judges survival at.
+- **Chart:** zoom by dragging, double-click to reset, and hover any mark
+  for the sentence behind it. Static export uses Kaleido, which needs a local
 Chrome or Edge.
+
+## Running Phase 4
+
+```bash
+# needs the outputs of analyze_temporal_corpus and analyze_gender_time
+python -m src.analyze_pace                  # pace trend -> reports/data/pace_*
+python -m src.deep_analysis                 # ten novels -> reports/data/deep_analysis*,
+                                            #   reports/figures/phase4/ (~10 min)
+python -m src.deep_analysis --no-export     # the same without the static exports
+python -m src.deep_analysis --audit-sample  # draw a NEW audit sample (overwrites judgments)
+
+pytest tests/
+python -m ruff check src tests              # pip install ruff
+```
+
+The hand judgments in `reports/data/flashback_audit.csv` are data: each
+row's `judgment` (correct / incorrect / unclear) and `note` are scored on
+every run. In the dashboard and exports, flash-forwards are candidates
+only: the audit found 1 of 15 to be a real prolepsis (see
+`docs/methodology.md` §2.5).
 
 To change the temporal vocabulary, edit `src/temporal/cue_taxonomy.csv`:
 `match` is `phrase` (whole-word, case-insensitive), `phrase_cs`
@@ -319,7 +373,7 @@ re-run steps 1-3.
 - [x] `python -m src.build_pipeline --limit 10` then `python -m src.verify` passes
 - [x] `python -m src.build_pipeline` (full run) then `python -m src.verify` passes
 - [x] `corpus.db` contains `novels`, `divisions`, `pages`, `sentences`, `qc_log` populated
-- [x] `pytest tests/` green (65/65 — 9 Phase 1 + 48 Phase 2 + 8 Phase 3 tests)
+- [x] `pytest tests/` green (75/75 — 9 Phase 1 + 48 Phase 2 + 8 Phase 3 + 10 Phase 4 tests)
 
 ## Acceptance checklist (SOW Phase 2)
 
@@ -352,6 +406,18 @@ re-run steps 1-3.
 - Comparative view (SOW: optional) — dropped at the Weeks 11-12 supervisor
   meeting
 
+## Acceptance checklist (SOW Phase 4)
+
+- [x] Full pipeline on 5-10 representative novels — 10 novels, 7 decades,
+      6 women and 4 men, 10 narrative forms (`src/deep_analysis.py`)
+- [x] Final visualizations for each — `reports/figures/phase4/` (3 views ×
+      SVG/PDF/PNG) and [`docs/case_studies.md`](docs/case_studies.md)
+- [x] Methodology: approach (heuristics, not ML — why), each detection
+      method and its limitations, how to reproduce, future work —
+      [`docs/methodology.md`](docs/methodology.md) (complete draft; final in Week 15)
+- [x] Code cleanup and basic testing — lint clean (`ruff.toml`), 75 tests
+- [ ] Final README and final methodology after supervisor review — Week 15
+
 See [`reports/weeks-01-02.md`](reports/weeks-01-02.md) for corpus-wide
 analysis, deviations from the SOW worth flagging to Shawna (page-marker
 coverage, 9 partial-volume novels, the dead corpus URL), and open items;
@@ -369,4 +435,7 @@ the paragraph-vs-passage study of the middle scale, and the start of
 Phase 3 (dashboard and timeline view); see
 [`reports/weeks-11-12.md`](reports/weeks-11-12.md) for Phase 3's completion
 (pace/density plot, flashback map, publication figures) and the gender
-finding tested to journal standard.
+finding tested to journal standard; see
+[`reports/weeks-13-14.md`](reports/weeks-13-14.md) for Phase 4's ten
+novels, the hand audit of the flashback detector, the pace trend tested,
+and the methodology draft.
