@@ -185,7 +185,7 @@ def timeline_png(n):
 
     # temporal markers: one row per group, labeled, so color is never the only cue
     rows = _marker_rows(ev)
-    for i, (label, _, color) in enumerate(MARKER_GROUPS):
+    for i, (_, _, color) in enumerate(MARKER_GROUPS):
         xs = [x for x, row, _, _ in rows if row == i]
         a_mk.plot(xs, np.full(len(xs), i), linestyle="none", marker="o", ms=5, color=color,
                   markeredgecolor=SURFACE, markeredgewidth=1)
@@ -349,7 +349,7 @@ def corpus_gender_png(df):
     fig, axes = plt.subplots(1, 4, figsize=(10, 3.2), constrained_layout=True)
     rng = np.random.default_rng(7)
     for ax, (col, label) in zip(axes, metrics):
-        for i, (g, name, color) in enumerate([("F", "women", ORANGE), ("M", "men", BLUE)]):
+        for i, (g, color) in enumerate([("F", ORANGE), ("M", BLUE)]):
             v = df.loc[df.gender == g, col].dropna()
             ax.plot(i + rng.uniform(-0.15, 0.15, len(v)), v, linestyle="none", marker="o", ms=5,
                     color=color, alpha=0.75, markeredgecolor=SURFACE, markeredgewidth=1)

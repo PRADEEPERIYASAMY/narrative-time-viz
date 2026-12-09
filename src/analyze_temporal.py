@@ -162,7 +162,7 @@ def process_novel(conn, novel_id: int, filename: str, cleaned_text: str) -> Coun
     # (dates, clock times, and years are pattern-normalized: 1.0). A
     # sentence with an iterative cue gets duration_modifier "multi-unit":
     # its story-time span is unknown but likely more than one occasion.
-    for i, (s, f) in enumerate(zip(sentences, features)):
+    for s, f in zip(sentences, features):
         found = sorted([(m.start, m.surface, m.category, m.confidence) for m in f["markers"]] +
                        [(r.start, r.surface, r.category, 1.0) for r in f["time_refs"]])
         if found:

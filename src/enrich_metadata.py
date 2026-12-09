@@ -61,7 +61,7 @@ def parse_contents_pdf(path: str) -> list[dict]:
     import PyPDF2
     reader = PyPDF2.PdfReader(path)
     text = "\n".join(page.extract_text() for page in reader.pages)
-    lines = [l for l in text.split("\n") if l.strip()][1:]  # drop header row
+    lines = [ln for ln in text.split("\n") if ln.strip()][1:]  # drop header row
 
     # the one row with two credited authors ("Diary of a Nobody") wraps
     # onto a second line that doesn't start with a row number -- stitch it
@@ -165,7 +165,7 @@ def main():
         return
 
     n_partial = 0
-    for p, n, score in matches:
+    for p, n, _score in matches:
         notes = p["notes"] or None
         eligible = 0 if (notes and VOLUME_ONLY_NOTE_PATTERN.search(notes)) else 1
         n_partial += 1 - eligible

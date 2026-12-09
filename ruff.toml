@@ -1,0 +1,10 @@
+# lint settings used in the Phase 4 cleanup: python -m ruff check src tests
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "B"]
+# zip(strict=) is a Python 3.10 nicety, not a bug here; db.py's schema line is SQL
+ignore = ["B905"]
+
+[lint.per-file-ignores]
+"src/db.py" = ["E501"]

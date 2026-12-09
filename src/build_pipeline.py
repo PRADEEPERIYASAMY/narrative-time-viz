@@ -31,7 +31,8 @@ def find_raw_files(decade: str | None):
 
 def main():
     parser = argparse.ArgumentParser(description="Build the Phase 1 corpus SQLite database")
-    parser.add_argument("--limit", type=int, default=None, help="only process the first N files (for the 10-novel test run)")
+    parser.add_argument("--limit", type=int, default=None,
+                        help="only process the first N files (for the 10-novel test run)")
     parser.add_argument("--decade", default=None, help="only process one decade, e.g. 1840-1849")
     args = parser.parse_args()
 

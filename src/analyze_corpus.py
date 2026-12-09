@@ -280,7 +280,7 @@ def main():
     else:
         print("    none -- every novel in the corpus has a distinct credited author")
 
-    print(f"\n--- longest sentences (>=150 words; usually a tokenizer/markup QC signal, not real prose) ---")
+    print("\n--- longest sentences (>=150 words; usually a tokenizer/markup QC signal, not real prose) ---")
     for r in fetch_outlier_sentences(conn):
         print(f"    {r['filename']} #{r['sentence_index']} ({r['token_count']} words): {r['preview']}...")
 
