@@ -1,0 +1,1773 @@
+{
+  "novels": [
+    {
+      "filename": "1805.txt",
+      "short": "Fleetwood",
+      "title": "Fleetwood: Or, The New Man Of Feeling",
+      "author": "William Godwin",
+      "year": 1805,
+      "form": "first-person memoir, told from old age",
+      "words": 137794,
+      "scenes": 54,
+      "paginated": true,
+      "label_mix": {
+        "jump": 23,
+        "iterative": 17,
+        "continuous": 6,
+        "anchored": 4,
+        "unmarked": 4
+      },
+      "opening_label": "iterative",
+      "timed_scenes": 18,
+      "median_pace": 0.689,
+      "fastest_scene": [
+        27,
+        "VOL 2. Chapter XII.",
+        116.32
+      ],
+      "slowest_scene": [
+        46,
+        "VOL 3. Chapter XI.",
+        0.015
+      ],
+      "longest_stated_scene": {
+        "scene": 10,
+        "division": "VOL 1. Chapter X.",
+        "days": 361
+      },
+      "stated_days_total": 836.0,
+      "flashbacks": 437,
+      "flashforwards": 52,
+      "high_confidence_flashbacks": 31,
+      "survival_hi_flashbacks": {
+        "word": [
+          23,
+          31
+        ],
+        "paragraph": [
+          11,
+          31
+        ],
+        "passage": [
+          14,
+          31
+        ],
+        "scene": [
+          1,
+          31
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 17.0,
+        "events": 6
+      },
+      "top_flashback_cues": [
+        [
+          "recollected",
+          12
+        ],
+        [
+          "previously",
+          8
+        ],
+        [
+          "recalled",
+          2
+        ],
+        [
+          "i remembered",
+          2
+        ],
+        [
+          "ever since",
+          2
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "the next morning",
+          10
+        ],
+        [
+          "the day after",
+          4
+        ],
+        [
+          "the next day",
+          3
+        ],
+        [
+          "twelve months after",
+          2
+        ],
+        [
+          "after a time",
+          2
+        ]
+      ],
+      "absolute_references": 9,
+      "measures": {
+        "past_perfect_share": 0.1502,
+        "present_share": 0.1554,
+        "flashbacks_hi_per_10k_words": 2.25,
+        "flashforwards_per_10k_words": 3.774,
+        "flashback_visible_scene": 0.245,
+        "forward_jump_per_10k": 2.25,
+        "absolute_per_10k": 0.435,
+        "frequency_per_10k": 4.209,
+        "seasonal_per_10k": 0.871,
+        "abruptness_per_10k": 1.306,
+        "recollection_per_10k": 2.177,
+        "median_pace": 0.6893,
+        "timed_share": 0.3333,
+        "first_person_per_1k": 59.4349,
+        "dialogue_share": 0.0184
+      },
+      "percentiles": {
+        "past_perfect_share": 71,
+        "present_share": 49,
+        "flashbacks_hi_per_10k_words": 90,
+        "flashforwards_per_10k_words": 65,
+        "flashback_visible_scene": 37,
+        "forward_jump_per_10k": 32,
+        "absolute_per_10k": 19,
+        "frequency_per_10k": 59,
+        "seasonal_per_10k": 59,
+        "abruptness_per_10k": 21,
+        "recollection_per_10k": 96,
+        "median_pace": 55,
+        "timed_share": 32,
+        "first_person_per_1k": 95,
+        "dialogue_share": 1
+      },
+      "most_distinctive": [
+        {
+          "measure": "dialogue (share of sentences)",
+          "percentile": 1
+        },
+        {
+          "measure": "recollection (\"remembered\")",
+          "percentile": 96
+        },
+        {
+          "measure": "first-person narration",
+          "percentile": 95
+        },
+        {
+          "measure": "flashbacks, conf. >= 0.8",
+          "percentile": 90
+        }
+      ]
+    },
+    {
+      "filename": "1813.txt",
+      "short": "Pride and Prejudice",
+      "title": "PRIDE AND PREJUDICE: A NOVEL. IN THREE VOLUMES.",
+      "author": "Jane Austen",
+      "year": 1813,
+      "form": "third person, free indirect discourse, letters",
+      "words": 121427,
+      "scenes": 61,
+      "paginated": false,
+      "label_mix": {
+        "jump": 43,
+        "iterative": 8,
+        "continuous": 6,
+        "anchored": 4,
+        "unmarked": 0
+      },
+      "opening_label": "jump",
+      "timed_scenes": 38,
+      "median_pace": 0.849,
+      "fastest_scene": [
+        37,
+        "Chapter 37",
+        267.88
+      ],
+      "slowest_scene": [
+        58,
+        "Chapter 58",
+        0.016
+      ],
+      "longest_stated_scene": {
+        "scene": 37,
+        "division": "Chapter 37",
+        "days": 367
+      },
+      "stated_days_total": 564.1,
+      "flashbacks": 292,
+      "flashforwards": 48,
+      "high_confidence_flashbacks": 26,
+      "survival_hi_flashbacks": {
+        "word": [
+          18,
+          26
+        ],
+        "paragraph": null,
+        "passage": [
+          11,
+          26
+        ],
+        "scene": [
+          9,
+          26
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 51.9,
+        "events": 11
+      },
+      "top_flashback_cues": [
+        [
+          "long ago",
+          5
+        ],
+        [
+          "recollected",
+          5
+        ],
+        [
+          "she remembered",
+          5
+        ],
+        [
+          "had happened",
+          4
+        ],
+        [
+          "formerly",
+          3
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "the next morning",
+          17
+        ],
+        [
+          "the next day",
+          13
+        ],
+        [
+          "next week",
+          3
+        ],
+        [
+          "the morrow",
+          3
+        ],
+        [
+          "an hour after",
+          2
+        ]
+      ],
+      "absolute_references": 17,
+      "measures": {
+        "past_perfect_share": 0.1143,
+        "present_share": 0.2136,
+        "flashbacks_hi_per_10k_words": 2.141,
+        "flashforwards_per_10k_words": 3.953,
+        "flashback_visible_scene": 0.26,
+        "forward_jump_per_10k": 5.847,
+        "absolute_per_10k": 0.906,
+        "frequency_per_10k": 4.118,
+        "seasonal_per_10k": 2.388,
+        "abruptness_per_10k": 1.318,
+        "recollection_per_10k": 1.647,
+        "median_pace": 0.8493,
+        "timed_share": 0.623,
+        "first_person_per_1k": 16.1999,
+        "dialogue_share": 0.374
+      },
+      "percentiles": {
+        "past_perfect_share": 43,
+        "present_share": 81,
+        "flashbacks_hi_per_10k_words": 86,
+        "flashforwards_per_10k_words": 68,
+        "flashback_visible_scene": 44,
+        "forward_jump_per_10k": 92,
+        "absolute_per_10k": 41,
+        "frequency_per_10k": 54,
+        "seasonal_per_10k": 88,
+        "abruptness_per_10k": 25,
+        "recollection_per_10k": 93,
+        "median_pace": 66,
+        "timed_share": 74,
+        "first_person_per_1k": 53,
+        "dialogue_share": 51
+      },
+      "most_distinctive": [
+        {
+          "measure": "recollection (\"remembered\")",
+          "percentile": 93
+        },
+        {
+          "measure": "forward jumps (\"next day\")",
+          "percentile": 92
+        },
+        {
+          "measure": "seasonal cues",
+          "percentile": 88
+        },
+        {
+          "measure": "flashbacks, conf. >= 0.8",
+          "percentile": 86
+        }
+      ]
+    },
+    {
+      "filename": "1847.txt",
+      "short": "Wuthering Heights",
+      "title": "Wuthering Heights",
+      "author": "Emily Bronte",
+      "year": 1847,
+      "form": "nested frame: Lockwood's diary around Nelly Dean's telling",
+      "words": 115816,
+      "scenes": 39,
+      "paginated": false,
+      "label_mix": {
+        "jump": 27,
+        "iterative": 6,
+        "continuous": 2,
+        "anchored": 3,
+        "unmarked": 1
+      },
+      "opening_label": "iterative",
+      "timed_scenes": 26,
+      "median_pace": 0.554,
+      "fastest_scene": [
+        6,
+        "CHAPTER IV",
+        272.52
+      ],
+      "slowest_scene": [
+        18,
+        "CHAPTER XIII",
+        0.049
+      ],
+      "longest_stated_scene": {
+        "scene": 26,
+        "division": "CHAPTER XXI",
+        "days": 736
+      },
+      "stated_days_total": 2068.2,
+      "flashbacks": 114,
+      "flashforwards": 51,
+      "high_confidence_flashbacks": 13,
+      "survival_hi_flashbacks": {
+        "word": [
+          13,
+          13
+        ],
+        "paragraph": null,
+        "passage": [
+          9,
+          13
+        ],
+        "scene": [
+          1,
+          13
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 31.4,
+        "events": 3
+      },
+      "top_flashback_cues": [
+        [
+          "previously",
+          3
+        ],
+        [
+          "ever since",
+          2
+        ],
+        [
+          "long ago",
+          2
+        ],
+        [
+          "formerly",
+          2
+        ],
+        [
+          "i remembered",
+          1
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "on the morrow",
+          9
+        ],
+        [
+          "next day",
+          7
+        ],
+        [
+          "next week",
+          4
+        ],
+        [
+          "next morning",
+          3
+        ],
+        [
+          "a few days afterwards",
+          2
+        ]
+      ],
+      "absolute_references": 33,
+      "measures": {
+        "past_perfect_share": 0.0629,
+        "present_share": 0.2029,
+        "flashbacks_hi_per_10k_words": 1.122,
+        "flashforwards_per_10k_words": 4.404,
+        "flashback_visible_scene": 0.219,
+        "forward_jump_per_10k": 4.058,
+        "absolute_per_10k": 2.158,
+        "frequency_per_10k": 5.526,
+        "seasonal_per_10k": 2.418,
+        "abruptness_per_10k": 1.554,
+        "recollection_per_10k": 0.691,
+        "median_pace": 0.5542,
+        "timed_share": 0.6667,
+        "first_person_per_1k": 51.3606,
+        "dialogue_share": 0.2773
+      },
+      "percentiles": {
+        "past_perfect_share": 8,
+        "present_share": 79,
+        "flashbacks_hi_per_10k_words": 38,
+        "flashforwards_per_10k_words": 73,
+        "flashback_visible_scene": 32,
+        "forward_jump_per_10k": 72,
+        "absolute_per_10k": 76,
+        "frequency_per_10k": 84,
+        "seasonal_per_10k": 90,
+        "abruptness_per_10k": 29,
+        "recollection_per_10k": 62,
+        "median_pace": 42,
+        "timed_share": 78,
+        "first_person_per_1k": 91,
+        "dialogue_share": 26
+      },
+      "most_distinctive": [
+        {
+          "measure": "past perfect (share of verbs)",
+          "percentile": 8
+        },
+        {
+          "measure": "first-person narration",
+          "percentile": 91
+        },
+        {
+          "measure": "seasonal cues",
+          "percentile": 90
+        },
+        {
+          "measure": "iterative cues (\"used to\")",
+          "percentile": 84
+        }
+      ]
+    },
+    {
+      "filename": "1862.txt",
+      "short": "Lady Audley's Secret",
+      "title": "Lady Audley's Secret",
+      "author": "Mary Elizabeth Braddon",
+      "year": 1862,
+      "form": "third-person sensation plot, a detective's inquiry and a confession",
+      "words": 148732,
+      "scenes": 41,
+      "paginated": false,
+      "label_mix": {
+        "jump": 27,
+        "iterative": 8,
+        "continuous": 2,
+        "anchored": 4,
+        "unmarked": 0
+      },
+      "opening_label": "jump",
+      "timed_scenes": 22,
+      "median_pace": 1.036,
+      "fastest_scene": [
+        19,
+        "CHAPTER XIX. THE WRITING IN THE BOOK.",
+        401.98
+      ],
+      "slowest_scene": [
+        33,
+        "CHAPTER XXXIII. THE BEARER OF THE TIDINGS.",
+        0.18
+      ],
+      "longest_stated_scene": {
+        "scene": 19,
+        "division": "CHAPTER XIX. THE WRITING IN THE BOOK.",
+        "days": 1825
+      },
+      "stated_days_total": 3427.4,
+      "flashbacks": 332,
+      "flashforwards": 47,
+      "high_confidence_flashbacks": 24,
+      "survival_hi_flashbacks": {
+        "word": [
+          19,
+          24
+        ],
+        "paragraph": [
+          15,
+          24
+        ],
+        "passage": [
+          12,
+          24
+        ],
+        "scene": [
+          11,
+          24
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 74.9,
+        "events": 7
+      },
+      "top_flashback_cues": [
+        [
+          "he remembered",
+          6
+        ],
+        [
+          "ever since",
+          5
+        ],
+        [
+          "years ago",
+          4
+        ],
+        [
+          "years before",
+          3
+        ],
+        [
+          "had happened",
+          3
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "the next morning",
+          15
+        ],
+        [
+          "the next day",
+          7
+        ],
+        [
+          "before long",
+          3
+        ],
+        [
+          "three months after",
+          2
+        ],
+        [
+          "the day after",
+          2
+        ]
+      ],
+      "absolute_references": 94,
+      "measures": {
+        "past_perfect_share": 0.12,
+        "present_share": 0.1557,
+        "flashbacks_hi_per_10k_words": 1.614,
+        "flashforwards_per_10k_words": 3.16,
+        "flashback_visible_scene": 0.407,
+        "forward_jump_per_10k": 3.429,
+        "absolute_per_10k": 6.858,
+        "frequency_per_10k": 2.622,
+        "seasonal_per_10k": 0.941,
+        "abruptness_per_10k": 4.236,
+        "recollection_per_10k": 0.941,
+        "median_pace": 1.0361,
+        "timed_share": 0.5366,
+        "first_person_per_1k": 17.6335,
+        "dialogue_share": 0.4258
+      },
+      "percentiles": {
+        "past_perfect_share": 48,
+        "present_share": 51,
+        "flashbacks_hi_per_10k_words": 64,
+        "flashforwards_per_10k_words": 49,
+        "flashback_visible_scene": 89,
+        "forward_jump_per_10k": 64,
+        "absolute_per_10k": 97,
+        "frequency_per_10k": 19,
+        "seasonal_per_10k": 63,
+        "abruptness_per_10k": 83,
+        "recollection_per_10k": 77,
+        "median_pace": 74,
+        "timed_share": 63,
+        "first_person_per_1k": 60,
+        "dialogue_share": 77
+      },
+      "most_distinctive": [
+        {
+          "measure": "dates, years, clock times",
+          "percentile": 97
+        },
+        {
+          "measure": "flashbacks surviving at scene scale",
+          "percentile": 89
+        },
+        {
+          "measure": "\"suddenly\"",
+          "percentile": 83
+        },
+        {
+          "measure": "iterative cues (\"used to\")",
+          "percentile": 19
+        }
+      ]
+    },
+    {
+      "filename": "1865.txt",
+      "short": "Alice",
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "year": 1865,
+      "form": "third-person dream fantasy for children",
+      "words": 26306,
+      "scenes": 12,
+      "paginated": false,
+      "label_mix": {
+        "jump": 2,
+        "iterative": 7,
+        "continuous": 1,
+        "anchored": 1,
+        "unmarked": 1
+      },
+      "opening_label": "iterative",
+      "timed_scenes": 1,
+      "median_pace": 0.379,
+      "fastest_scene": [
+        6,
+        "CHAPTER VI. Pig and Pepper",
+        0.38
+      ],
+      "slowest_scene": [
+        6,
+        "CHAPTER VI. Pig and Pepper",
+        0.379
+      ],
+      "longest_stated_scene": {
+        "scene": 6,
+        "division": "CHAPTER VI. Pig and Pepper",
+        "days": 1
+      },
+      "stated_days_total": 1,
+      "flashbacks": 34,
+      "flashforwards": 6,
+      "high_confidence_flashbacks": 6,
+      "survival_hi_flashbacks": {
+        "word": [
+          6,
+          6
+        ],
+        "paragraph": [
+          5,
+          6
+        ],
+        "passage": [
+          4,
+          6
+        ],
+        "scene": [
+          1,
+          6
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 5.1,
+        "events": 4
+      },
+      "top_flashback_cues": [
+        [
+          "had happened",
+          3
+        ],
+        [
+          "she remembered",
+          3
+        ],
+        [
+          "long ago",
+          1
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "after a time",
+          1
+        ],
+        [
+          "next day",
+          1
+        ]
+      ],
+      "absolute_references": 5,
+      "measures": {
+        "past_perfect_share": 0.112,
+        "present_share": 0.0602,
+        "flashbacks_hi_per_10k_words": 2.281,
+        "flashforwards_per_10k_words": 2.281,
+        "flashback_visible_scene": 0.294,
+        "forward_jump_per_10k": 0.76,
+        "absolute_per_10k": 1.521,
+        "frequency_per_10k": 5.322,
+        "seasonal_per_10k": 0.0,
+        "abruptness_per_10k": 5.322,
+        "recollection_per_10k": 1.521,
+        "median_pace": 0.3785,
+        "timed_share": 0.0833,
+        "first_person_per_1k": 13.9946,
+        "dialogue_share": 0.6504
+      },
+      "percentiles": {
+        "past_perfect_share": 42,
+        "present_share": 7,
+        "flashbacks_hi_per_10k_words": 91,
+        "flashforwards_per_10k_words": 23,
+        "flashback_visible_scene": 55,
+        "forward_jump_per_10k": 4,
+        "absolute_per_10k": 57,
+        "frequency_per_10k": 77,
+        "seasonal_per_10k": 4,
+        "abruptness_per_10k": 91,
+        "recollection_per_10k": 91,
+        "median_pace": 18,
+        "timed_share": 2,
+        "first_person_per_1k": 43,
+        "dialogue_share": 99
+      },
+      "most_distinctive": [
+        {
+          "measure": "dialogue (share of sentences)",
+          "percentile": 99
+        },
+        {
+          "measure": "scenes stating a story time",
+          "percentile": 2
+        },
+        {
+          "measure": "forward jumps (\"next day\")",
+          "percentile": 4
+        },
+        {
+          "measure": "seasonal cues",
+          "percentile": 4
+        }
+      ]
+    },
+    {
+      "filename": "1870.txt",
+      "short": "Red as a Rose is She",
+      "title": "Red as a Rose is She",
+      "author": "Rhoda Broughton",
+      "year": 1870,
+      "form": "third person in the present tense",
+      "words": 135794,
+      "scenes": 55,
+      "paginated": false,
+      "label_mix": {
+        "jump": 11,
+        "iterative": 19,
+        "continuous": 7,
+        "anchored": 17,
+        "unmarked": 1
+      },
+      "opening_label": "continuous",
+      "timed_scenes": 8,
+      "median_pace": 0.235,
+      "fastest_scene": [
+        27,
+        "CHAPTER XVIII.",
+        71.18
+      ],
+      "slowest_scene": [
+        6,
+        "CHAPTER VI.",
+        0.008
+      ],
+      "longest_stated_scene": {
+        "scene": 27,
+        "division": "CHAPTER XVIII.",
+        "days": 365
+      },
+      "stated_days_total": 374.2,
+      "flashbacks": 1,
+      "flashforwards": 3,
+      "high_confidence_flashbacks": 0,
+      "survival_hi_flashbacks": {
+        "word": null,
+        "paragraph": null,
+        "passage": null,
+        "scene": null
+      },
+      "densest_flashback_window": {
+        "start_pct": null,
+        "events": 0
+      },
+      "top_flashback_cues": [],
+      "top_jump_cues": [
+        [
+          "an hour later",
+          3
+        ],
+        [
+          "a few hours later",
+          1
+        ],
+        [
+          "the day after",
+          1
+        ],
+        [
+          "next week",
+          1
+        ],
+        [
+          "next day",
+          1
+        ]
+      ],
+      "absolute_references": 36,
+      "measures": {
+        "past_perfect_share": 0.0265,
+        "present_share": 0.5056,
+        "flashbacks_hi_per_10k_words": 0.0,
+        "flashforwards_per_10k_words": 0.221,
+        "flashback_visible_scene": 0.0,
+        "forward_jump_per_10k": 0.81,
+        "absolute_per_10k": 1.915,
+        "frequency_per_10k": 3.83,
+        "seasonal_per_10k": 3.02,
+        "abruptness_per_10k": 2.21,
+        "recollection_per_10k": 0.442,
+        "median_pace": 0.2346,
+        "timed_share": 0.1455,
+        "first_person_per_1k": 7.3514,
+        "dialogue_share": 0.5359
+      },
+      "percentiles": {
+        "past_perfect_share": 1,
+        "present_share": 99,
+        "flashbacks_hi_per_10k_words": 1,
+        "flashforwards_per_10k_words": 2,
+        "flashback_visible_scene": 1,
+        "forward_jump_per_10k": 5,
+        "absolute_per_10k": 71,
+        "frequency_per_10k": 49,
+        "seasonal_per_10k": 97,
+        "abruptness_per_10k": 42,
+        "recollection_per_10k": 37,
+        "median_pace": 5,
+        "timed_share": 4,
+        "first_person_per_1k": 17,
+        "dialogue_share": 98
+      },
+      "most_distinctive": [
+        {
+          "measure": "present tense (share of verbs)",
+          "percentile": 99
+        },
+        {
+          "measure": "past perfect (share of verbs)",
+          "percentile": 1
+        },
+        {
+          "measure": "flashbacks, conf. >= 0.8",
+          "percentile": 1
+        },
+        {
+          "measure": "flashbacks surviving at scene scale",
+          "percentile": 1
+        }
+      ]
+    },
+    {
+      "filename": "1877.txt",
+      "short": "Black Beauty",
+      "title": "Black Beauty",
+      "author": "Anna Sewell",
+      "year": 1877,
+      "form": "first-person animal autobiography",
+      "words": 59485,
+      "scenes": 49,
+      "paginated": false,
+      "label_mix": {
+        "jump": 23,
+        "iterative": 19,
+        "continuous": 2,
+        "anchored": 3,
+        "unmarked": 2
+      },
+      "opening_label": "iterative",
+      "timed_scenes": 21,
+      "median_pace": 1.08,
+      "fastest_scene": [
+        48,
+        "48 Farmer Thoroughgood and His Grandson Willie",
+        71.54
+      ],
+      "slowest_scene": [
+        32,
+        "32 A Horse Fair",
+        0.035
+      ],
+      "longest_stated_scene": {
+        "scene": 48,
+        "division": "48 Farmer Thoroughgood and His Grandson Willie",
+        "days": 91
+      },
+      "stated_days_total": 168.0,
+      "flashbacks": 92,
+      "flashforwards": 31,
+      "high_confidence_flashbacks": 4,
+      "survival_hi_flashbacks": {
+        "word": [
+          4,
+          4
+        ],
+        "paragraph": [
+          2,
+          4
+        ],
+        "passage": [
+          1,
+          4
+        ],
+        "scene": [
+          1,
+          4
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 37.3,
+        "events": 3
+      },
+      "top_flashback_cues": [
+        [
+          "had happened",
+          4
+        ],
+        [
+          "ever since",
+          1
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "the next day",
+          12
+        ],
+        [
+          "the next morning",
+          7
+        ],
+        [
+          "a few days after",
+          3
+        ],
+        [
+          "before long",
+          2
+        ],
+        [
+          "many days after",
+          1
+        ]
+      ],
+      "absolute_references": 20,
+      "measures": {
+        "past_perfect_share": 0.1159,
+        "present_share": 0.0696,
+        "flashbacks_hi_per_10k_words": 0.672,
+        "flashforwards_per_10k_words": 5.211,
+        "flashback_visible_scene": 0.402,
+        "forward_jump_per_10k": 6.052,
+        "absolute_per_10k": 2.69,
+        "frequency_per_10k": 10.087,
+        "seasonal_per_10k": 2.69,
+        "abruptness_per_10k": 1.009,
+        "recollection_per_10k": 0.336,
+        "median_pace": 1.0799,
+        "timed_share": 0.4286,
+        "first_person_per_1k": 45.0804,
+        "dialogue_share": 0.3155
+      },
+      "percentiles": {
+        "past_perfect_share": 45,
+        "present_share": 12,
+        "flashbacks_hi_per_10k_words": 12,
+        "flashforwards_per_10k_words": 81,
+        "flashback_visible_scene": 87,
+        "forward_jump_per_10k": 94,
+        "absolute_per_10k": 83,
+        "frequency_per_10k": 98,
+        "seasonal_per_10k": 92,
+        "abruptness_per_10k": 15,
+        "recollection_per_10k": 26,
+        "median_pace": 76,
+        "timed_share": 42,
+        "first_person_per_1k": 87,
+        "dialogue_share": 34
+      },
+      "most_distinctive": [
+        {
+          "measure": "iterative cues (\"used to\")",
+          "percentile": 98
+        },
+        {
+          "measure": "forward jumps (\"next day\")",
+          "percentile": 94
+        },
+        {
+          "measure": "seasonal cues",
+          "percentile": 92
+        },
+        {
+          "measure": "present tense (share of verbs)",
+          "percentile": 12
+        }
+      ]
+    },
+    {
+      "filename": "1886.txt",
+      "short": "A Phantom Lover",
+      "title": "A Phantom Lover",
+      "author": "Violet Lee Paget",
+      "year": 1886,
+      "form": "first-person supernatural tale, a painter's recollection",
+      "words": 20055,
+      "scenes": 10,
+      "paginated": false,
+      "label_mix": {
+        "jump": 6,
+        "iterative": 4,
+        "continuous": 0,
+        "anchored": 0,
+        "unmarked": 0
+      },
+      "opening_label": "iterative",
+      "timed_scenes": 5,
+      "median_pace": 0.807,
+      "fastest_scene": [
+        9,
+        "9",
+        0.88
+      ],
+      "slowest_scene": [
+        3,
+        "3",
+        0.26
+      ],
+      "longest_stated_scene": {
+        "scene": 9,
+        "division": "9",
+        "days": 2
+      },
+      "stated_days_total": 6.0,
+      "flashbacks": 40,
+      "flashforwards": 10,
+      "high_confidence_flashbacks": 3,
+      "survival_hi_flashbacks": {
+        "word": [
+          2,
+          3
+        ],
+        "paragraph": null,
+        "passage": [
+          2,
+          3
+        ],
+        "scene": [
+          1,
+          3
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 2.8,
+        "events": 1
+      },
+      "top_flashback_cues": [
+        [
+          "years ago",
+          2
+        ],
+        [
+          "ever since",
+          1
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "the next day",
+          2
+        ],
+        [
+          "after some time",
+          1
+        ],
+        [
+          "next day",
+          1
+        ],
+        [
+          "many years afterwards",
+          1
+        ],
+        [
+          "an hour later",
+          1
+        ]
+      ],
+      "absolute_references": 8,
+      "measures": {
+        "past_perfect_share": 0.1244,
+        "present_share": 0.1233,
+        "flashbacks_hi_per_10k_words": 1.496,
+        "flashforwards_per_10k_words": 4.987,
+        "flashback_visible_scene": 0.25,
+        "forward_jump_per_10k": 4.488,
+        "absolute_per_10k": 2.992,
+        "frequency_per_10k": 9.474,
+        "seasonal_per_10k": 0.997,
+        "abruptness_per_10k": 15.957,
+        "recollection_per_10k": 0.0,
+        "median_pace": 0.8068,
+        "timed_share": 0.5,
+        "first_person_per_1k": 37.8797,
+        "dialogue_share": 0.2467
+      },
+      "percentiles": {
+        "past_perfect_share": 55,
+        "present_share": 37,
+        "flashbacks_hi_per_10k_words": 55,
+        "flashforwards_per_10k_words": 79,
+        "flashback_visible_scene": 38,
+        "forward_jump_per_10k": 82,
+        "absolute_per_10k": 86,
+        "frequency_per_10k": 95,
+        "seasonal_per_10k": 66,
+        "abruptness_per_10k": 99,
+        "recollection_per_10k": 2,
+        "median_pace": 63,
+        "timed_share": 54,
+        "first_person_per_1k": 83,
+        "dialogue_share": 23
+      },
+      "most_distinctive": [
+        {
+          "measure": "\"suddenly\"",
+          "percentile": 99
+        },
+        {
+          "measure": "recollection (\"remembered\")",
+          "percentile": 2
+        },
+        {
+          "measure": "iterative cues (\"used to\")",
+          "percentile": 95
+        },
+        {
+          "measure": "dates, years, clock times",
+          "percentile": 86
+        }
+      ]
+    },
+    {
+      "filename": "1892.txt",
+      "short": "Diary of a Nobody",
+      "title": "The Dairy of a Nobody",
+      "author": "George Grossmith and Walter Weedon Grossmith",
+      "year": 1892,
+      "form": "comic diary in dated entries",
+      "words": 41856,
+      "scenes": 24,
+      "paginated": false,
+      "label_mix": {
+        "jump": 24,
+        "iterative": 0,
+        "continuous": 0,
+        "anchored": 0,
+        "unmarked": 0
+      },
+      "opening_label": "jump",
+      "timed_scenes": 22,
+      "median_pace": 3.934,
+      "fastest_scene": [
+        7,
+        "CHAPTER VII",
+        42.1
+      ],
+      "slowest_scene": [
+        17,
+        "CHAPTER XVII",
+        1.124
+      ],
+      "longest_stated_scene": {
+        "scene": 5,
+        "division": "CHAPTER V",
+        "days": 87
+      },
+      "stated_days_total": 340.1,
+      "flashbacks": 47,
+      "flashforwards": 12,
+      "high_confidence_flashbacks": 4,
+      "survival_hi_flashbacks": {
+        "word": [
+          4,
+          4
+        ],
+        "paragraph": null,
+        "passage": [
+          1,
+          4
+        ],
+        "scene": [
+          0,
+          4
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 16.9,
+        "events": 2
+      },
+      "top_flashback_cues": [
+        [
+          "had happened",
+          1
+        ],
+        [
+          "i remembered",
+          1
+        ],
+        [
+          "years ago",
+          1
+        ],
+        [
+          "previously",
+          1
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "an hour later",
+          2
+        ],
+        [
+          "next week",
+          1
+        ],
+        [
+          "an hour afterwards",
+          1
+        ],
+        [
+          "next month",
+          1
+        ]
+      ],
+      "absolute_references": 199,
+      "measures": {
+        "past_perfect_share": 0.0686,
+        "present_share": 0.1439,
+        "flashbacks_hi_per_10k_words": 0.956,
+        "flashforwards_per_10k_words": 2.867,
+        "flashback_visible_scene": 0.404,
+        "forward_jump_per_10k": 1.195,
+        "absolute_per_10k": 46.591,
+        "frequency_per_10k": 3.345,
+        "seasonal_per_10k": 0.717,
+        "abruptness_per_10k": 3.345,
+        "recollection_per_10k": 0.956,
+        "median_pace": 3.9336,
+        "timed_share": 0.9167,
+        "first_person_per_1k": 53.9978,
+        "dialogue_share": 0.3299
+      },
+      "percentiles": {
+        "past_perfect_share": 9,
+        "present_share": 46,
+        "flashbacks_hi_per_10k_words": 27,
+        "flashforwards_per_10k_words": 41,
+        "flashback_visible_scene": 88,
+        "forward_jump_per_10k": 10,
+        "absolute_per_10k": 99,
+        "frequency_per_10k": 41,
+        "seasonal_per_10k": 49,
+        "abruptness_per_10k": 72,
+        "recollection_per_10k": 79,
+        "median_pace": 93,
+        "timed_share": 93,
+        "first_person_per_1k": 94,
+        "dialogue_share": 38
+      },
+      "most_distinctive": [
+        {
+          "measure": "dates, years, clock times",
+          "percentile": 99
+        },
+        {
+          "measure": "first-person narration",
+          "percentile": 94
+        },
+        {
+          "measure": "scenes stating a story time",
+          "percentile": 93
+        },
+        {
+          "measure": "pace (story days / 1,000 words)",
+          "percentile": 93
+        }
+      ]
+    },
+    {
+      "filename": "1897.txt",
+      "short": "Dracula",
+      "title": "Dracula",
+      "author": "Abraham \"Bram\" Stoker",
+      "year": 1897,
+      "form": "documents: journals, letters, cuttings, phonograph diary",
+      "words": 160169,
+      "scenes": 27,
+      "paginated": false,
+      "label_mix": {
+        "jump": 26,
+        "iterative": 0,
+        "continuous": 0,
+        "anchored": 1,
+        "unmarked": 0
+      },
+      "opening_label": "jump",
+      "timed_scenes": 25,
+      "median_pace": 1.185,
+      "fastest_scene": [
+        6,
+        "CHAPTER VI MINA MURRAY'S JOURNAL",
+        75.54
+      ],
+      "slowest_scene": [
+        16,
+        "CHAPTER XVI DR. SEWARD'S DIARY-continued",
+        0.22
+      ],
+      "longest_stated_scene": {
+        "scene": 6,
+        "division": "CHAPTER VI MINA MURRAY'S JOURNAL",
+        "days": 427
+      },
+      "stated_days_total": 731.2,
+      "flashbacks": 174,
+      "flashforwards": 48,
+      "high_confidence_flashbacks": 12,
+      "survival_hi_flashbacks": {
+        "word": [
+          12,
+          12
+        ],
+        "paragraph": [
+          0,
+          12
+        ],
+        "passage": [
+          5,
+          12
+        ],
+        "scene": [
+          1,
+          12
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 33.9,
+        "events": 5
+      },
+      "top_flashback_cues": [
+        [
+          "had happened",
+          5
+        ],
+        [
+          "he remembered",
+          2
+        ],
+        [
+          "i remembered",
+          2
+        ],
+        [
+          "previously",
+          1
+        ],
+        [
+          "formerly",
+          1
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "before long",
+          8
+        ],
+        [
+          "the next day",
+          4
+        ],
+        [
+          "two hours after",
+          2
+        ],
+        [
+          "next morning",
+          1
+        ],
+        [
+          "the next day, the next day",
+          1
+        ]
+      ],
+      "absolute_references": 234,
+      "measures": {
+        "past_perfect_share": 0.0691,
+        "present_share": 0.2372,
+        "flashbacks_hi_per_10k_words": 0.749,
+        "flashforwards_per_10k_words": 2.997,
+        "flashback_visible_scene": 0.316,
+        "forward_jump_per_10k": 1.686,
+        "absolute_per_10k": 16.421,
+        "frequency_per_10k": 3.184,
+        "seasonal_per_10k": 0.437,
+        "abruptness_per_10k": 4.371,
+        "recollection_per_10k": 0.499,
+        "median_pace": 1.185,
+        "timed_share": 0.9259,
+        "first_person_per_1k": 45.4831,
+        "dialogue_share": 0.2299
+      },
+      "percentiles": {
+        "past_perfect_share": 12,
+        "present_share": 88,
+        "flashbacks_hi_per_10k_words": 15,
+        "flashforwards_per_10k_words": 46,
+        "flashback_visible_scene": 70,
+        "forward_jump_per_10k": 26,
+        "absolute_per_10k": 98,
+        "frequency_per_10k": 35,
+        "seasonal_per_10k": 27,
+        "abruptness_per_10k": 84,
+        "recollection_per_10k": 47,
+        "median_pace": 78,
+        "timed_share": 94,
+        "first_person_per_1k": 88,
+        "dialogue_share": 17
+      },
+      "most_distinctive": [
+        {
+          "measure": "dates, years, clock times",
+          "percentile": 98
+        },
+        {
+          "measure": "scenes stating a story time",
+          "percentile": 94
+        },
+        {
+          "measure": "past perfect (share of verbs)",
+          "percentile": 12
+        },
+        {
+          "measure": "present tense (share of verbs)",
+          "percentile": 88
+        }
+      ]
+    }
+  ],
+  "flashback_audit": {
+    "items": 75,
+    "unclear": 0,
+    "flashbacks": {
+      "correct": 25,
+      "judged": 60,
+      "precision": 0.417,
+      "ci": [
+        0.301,
+        0.543
+      ],
+      "lenient": 0.633
+    },
+    "flashforwards": {
+      "correct": 1,
+      "judged": 15,
+      "precision": 0.067,
+      "ci": [
+        0.012,
+        0.298
+      ],
+      "lenient": 0.067
+    },
+    "flashbacks_by_confidence": {
+      "0.6": {
+        "correct": 7,
+        "judged": 28,
+        "precision": 0.25,
+        "ci": [
+          0.127,
+          0.434
+        ],
+        "lenient": 0.429
+      },
+      "0.8": {
+        "correct": 8,
+        "judged": 18,
+        "precision": 0.444,
+        "ci": [
+          0.246,
+          0.663
+        ],
+        "lenient": 0.778
+      },
+      "1.0": {
+        "correct": 10,
+        "judged": 14,
+        "precision": 0.714,
+        "ci": [
+          0.454,
+          0.883
+        ],
+        "lenient": 0.857
+      }
+    },
+    "flashbacks_high_confidence": {
+      "correct": 18,
+      "judged": 32,
+      "precision": 0.562,
+      "ci": [
+        0.393,
+        0.718
+      ],
+      "lenient": 0.812
+    },
+    "flashbacks_by_signal": {
+      "tense_reversal": {
+        "correct": 25,
+        "judged": 60,
+        "precision": 0.417,
+        "ci": [
+          0.301,
+          0.543
+        ],
+        "lenient": 0.633
+      },
+      "cue": {
+        "correct": 18,
+        "judged": 32,
+        "precision": 0.562,
+        "ci": [
+          0.393,
+          0.718
+        ],
+        "lenient": 0.812
+      },
+      "sustained": {
+        "correct": 17,
+        "judged": 42,
+        "precision": 0.405,
+        "ci": [
+          0.27,
+          0.555
+        ],
+        "lenient": 0.571
+      }
+    },
+    "flashbacks_in_dialogue": {
+      "correct": 5,
+      "judged": 9,
+      "precision": 0.556,
+      "ci": [
+        0.267,
+        0.811
+      ],
+      "lenient": 0.667
+    },
+    "flashbacks_in_narration": {
+      "correct": 20,
+      "judged": 51,
+      "precision": 0.392,
+      "ci": [
+        0.27,
+        0.529
+      ],
+      "lenient": 0.627
+    },
+    "by_novel": {
+      "Fleetwood": {
+        "correct": 5,
+        "judged": 7,
+        "precision": 0.714,
+        "ci": [
+          0.359,
+          0.918
+        ],
+        "lenient": 0.857
+      },
+      "Pride and Prejudice": {
+        "correct": 3,
+        "judged": 7,
+        "precision": 0.429,
+        "ci": [
+          0.158,
+          0.75
+        ],
+        "lenient": 0.571
+      },
+      "Wuthering Heights": {
+        "correct": 2,
+        "judged": 7,
+        "precision": 0.286,
+        "ci": [
+          0.082,
+          0.641
+        ],
+        "lenient": 0.429
+      },
+      "Lady Audley's Secret": {
+        "correct": 4,
+        "judged": 7,
+        "precision": 0.571,
+        "ci": [
+          0.25,
+          0.842
+        ],
+        "lenient": 0.714
+      },
+      "Alice": {
+        "correct": 2,
+        "judged": 7,
+        "precision": 0.286,
+        "ci": [
+          0.082,
+          0.641
+        ],
+        "lenient": 0.429
+      },
+      "Red as a Rose is She": {
+        "correct": 1,
+        "judged": 1,
+        "precision": 1.0,
+        "ci": [
+          0.207,
+          1.0
+        ],
+        "lenient": 1.0
+      },
+      "Black Beauty": {
+        "correct": 1,
+        "judged": 5,
+        "precision": 0.2,
+        "ci": [
+          0.036,
+          0.624
+        ],
+        "lenient": 0.8
+      },
+      "A Phantom Lover": {
+        "correct": 2,
+        "judged": 6,
+        "precision": 0.333,
+        "ci": [
+          0.097,
+          0.7
+        ],
+        "lenient": 0.667
+      },
+      "Diary of a Nobody": {
+        "correct": 1,
+        "judged": 6,
+        "precision": 0.167,
+        "ci": [
+          0.03,
+          0.564
+        ],
+        "lenient": 0.333
+      },
+      "Dracula": {
+        "correct": 4,
+        "judged": 7,
+        "precision": 0.571,
+        "ci": [
+          0.25,
+          0.842
+        ],
+        "lenient": 0.857
+      }
+    },
+    "flashback_errors": [
+      [
+        "back-reference",
+        13
+      ],
+      [
+        "subordinate clause",
+        9
+      ],
+      [
+        "sequence",
+        5
+      ],
+      [
+        "conditional",
+        3
+      ],
+      [
+        "resultative state",
+        2
+      ],
+      [
+        "metanarrative",
+        1
+      ],
+      [
+        "generic",
+        1
+      ],
+      [
+        "backshift",
+        1
+      ]
+    ],
+    "flashforward_errors": [
+      [
+        "plan or expectation",
+        5
+      ],
+      [
+        "conditional",
+        5
+      ],
+      [
+        "modal",
+        2
+      ],
+      [
+        "habitual would",
+        1
+      ],
+      [
+        "forward jump",
+        1
+      ]
+    ]
+  }
+}

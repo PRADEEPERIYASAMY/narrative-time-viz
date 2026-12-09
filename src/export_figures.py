@@ -31,14 +31,14 @@ VIEWS = {
 }
 
 
-def export(conn, filename: str, formats=("svg", "pdf", "png"), views=tuple(VIEWS)) -> list:
+def export(conn, filename: str, formats=("svg", "pdf", "png"), views=tuple(VIEWS), out=OUT) -> list:
     stem = filename.removesuffix(".txt")
     paths = []
     for view in views:
         build, size = VIEWS[view]
         fig = build(conn, filename)
         for fmt in formats:
-            path = OUT / f"{stem}_{view}.{fmt}"
+            path = out / f"{stem}_{view}.{fmt}"
             fig.write_image(path, **size, scale=2 if fmt == "png" else 1)
             paths.append(path)
     return paths
