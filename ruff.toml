@@ -8,3 +8,5 @@ ignore = ["B905"]
 
 [lint.per-file-ignores]
 "src/db.py" = ["E501"]
+# markdown table rows in the figure-index template
+"src/build_docs.py" = ["E501"]
