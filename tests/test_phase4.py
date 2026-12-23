@@ -70,12 +70,21 @@ def test_partial_spearman_removes_a_shared_cause():
 
 
 def test_deep_set_meets_the_sow():
-    # "5-10 representative novels (covering different decades, authors, styles)"
-    assert 5 <= len(deep_analysis.DEEP_SET) <= 10
-    decades = {fn[:3] for fn in deep_analysis.DEEP_SET}
-    assert len(decades) >= 5
+    # SOW: "5-10 representative novels (covering different decades, authors,
+    # styles)"; Weeks 15-16: plus one novel for each decade the ten left out
+    # (the 1820s, 1830s, 1850s), at the supervisor's request -- so every
+    # decade of the century is now represented
+    assert 5 <= len(deep_analysis.DEEP_SET) <= 13
+    assert {fn[:3] + "0" for fn in deep_analysis.DEEP_SET} == {str(y) for y in range(1800, 1900, 10)}
+    assert {"1826.txt", "1837.txt", "1855.txt"} <= set(deep_analysis.DEEP_SET)
     assert set(deep_analysis.FORMS) == set(deep_analysis.DEEP_SET)
     assert len(set(deep_analysis.FORMS.values())) == len(deep_analysis.FORMS)
+
+
+def test_audit_rounds_cover_the_set_once():
+    # each deep-analysis novel is audited in exactly one round
+    drawn = [fn for _, novels in deep_analysis.AUDIT_ROUNDS for fn in novels]
+    assert sorted(drawn) == sorted(deep_analysis.DEEP_SET)
 
 
 def test_percentiles_are_midranks_and_keep_missing_values():
