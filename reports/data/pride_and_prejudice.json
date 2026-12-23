@@ -1,0 +1,611 @@
+{
+  "calendar_items": 58,
+  "present_line": [
+    [
+      13,
+      2.57
+    ],
+    [
+      21,
+      3.0
+    ],
+    [
+      24,
+      3.0
+    ],
+    [
+      25,
+      3.8
+    ],
+    [
+      27,
+      6.0
+    ],
+    [
+      30,
+      6.8
+    ],
+    [
+      31,
+      7.0
+    ],
+    [
+      39,
+      8.33
+    ],
+    [
+      42,
+      10.8
+    ],
+    [
+      45,
+      11.0
+    ],
+    [
+      49,
+      11.03
+    ]
+  ],
+  "span": {
+    "first_dated_present": {
+      "chapter": 13,
+      "month": 2.57
+    },
+    "last_dated_present": {
+      "chapter": 49,
+      "month": 11.03
+    },
+    "dated_present_months": 8.46,
+    "dated_present_days": 258,
+    "undated_chapters_after": 12,
+    "last_look_forward": 15.8
+  },
+  "moves": [
+    {
+      "from_chapter": 13,
+      "to_chapter": 21,
+      "months": 0.43,
+      "labels": [
+        "anchored",
+        "jump",
+        "jump",
+        "jump",
+        "jump",
+        "jump",
+        "iterative",
+        "jump"
+      ],
+      "stated_days": 7.0
+    },
+    {
+      "from_chapter": 21,
+      "to_chapter": 24,
+      "months": 0.0,
+      "labels": [
+        "jump",
+        "jump",
+        "iterative"
+      ],
+      "stated_days": 39
+    },
+    {
+      "from_chapter": 24,
+      "to_chapter": 25,
+      "months": 0.8,
+      "labels": [
+        "continuous"
+      ],
+      "stated_days": 0
+    },
+    {
+      "from_chapter": 25,
+      "to_chapter": 27,
+      "months": 2.2,
+      "labels": [
+        "jump",
+        "jump"
+      ],
+      "stated_days": 29
+    },
+    {
+      "from_chapter": 27,
+      "to_chapter": 30,
+      "months": 0.8,
+      "labels": [
+        "jump",
+        "jump",
+        "jump"
+      ],
+      "stated_days": 6
+    },
+    {
+      "from_chapter": 30,
+      "to_chapter": 31,
+      "months": 0.2,
+      "labels": [
+        "jump"
+      ],
+      "stated_days": 7
+    },
+    {
+      "from_chapter": 31,
+      "to_chapter": 39,
+      "months": 1.33,
+      "labels": [
+        "jump",
+        "iterative",
+        "jump",
+        "jump",
+        "jump",
+        "jump",
+        "anchored",
+        "iterative"
+      ],
+      "stated_days": 376
+    },
+    {
+      "from_chapter": 39,
+      "to_chapter": 42,
+      "months": 2.47,
+      "labels": [
+        "jump",
+        "jump",
+        "jump"
+      ],
+      "stated_days": 19
+    },
+    {
+      "from_chapter": 42,
+      "to_chapter": 45,
+      "months": 0.2,
+      "labels": [
+        "jump",
+        "jump",
+        "continuous"
+      ],
+      "stated_days": 1
+    },
+    {
+      "from_chapter": 45,
+      "to_chapter": 49,
+      "months": 0.03,
+      "labels": [
+        "jump",
+        "jump",
+        "jump",
+        "jump"
+      ],
+      "stated_days": 7
+    }
+  ],
+  "story_time": {
+    "engine_all_chapters_days": 564.1,
+    "engine_all_chapters_narration_days": 510.0,
+    "engine_dated_span_days": 491.0,
+    "engine_dated_span_narration_days": 488.0,
+    "calendar_dated_span_days": 258,
+    "largest_single_chapter": {
+      "chapter": 37,
+      "days": 367,
+      "cues": "the next morning (1 d); a day went by (1 d); next year (365 d)"
+    },
+    "timed_chapters": 38
+  },
+  "recall": {
+    "past": {
+      "items": 22,
+      "detected": 1,
+      "detected_hi": 0,
+      "recall": 0.045,
+      "recall_hi": 0.0,
+      "found": [
+        "Collins's thanks for the kindness of the winter"
+      ],
+      "missed": [
+        "Miss Darcy 'since the spring' before the story begins",
+        "Collins's letter dated 15th October, read a month later",
+        "Collins ordained at Easter, before the story begins",
+        "'Last Christmas you were afraid'",
+        "when she had seen him last in Hertfordshire, in November",
+        "Fitzwilliam: Darcy and Bingley together the whole of last summer, before the story",
+        "Darcy's letter: Wickham at Ramsgate last summer",
+        "Darcy's letter: Georgiana at Ramsgate last summer",
+        "Lady Catherine: Georgiana at Ramsgate last summer",
+        "'We have not met since the 26th of November'",
+        "Miss Bingley: so altered since the winter",
+        "Collins: a certain event of last November (the refused proposal)",
+        "Mr Bennet: your advice to me last May",
+        "Lydia was only sixteen last June",
+        "when Bingley went to town last winter",
+        "Jane in town last spring",
+        "when he went to town last November",
+        "Lady Catherine: my attentions to you last spring",
+        "Darcy: your feelings last April",
+        "Elizabeth: my information last spring",
+        "Jane in town three months last winter"
+      ]
+    },
+    "future": {
+      "items": 18,
+      "detected": 0,
+      "detected_hi": 0,
+      "recall": 0.0,
+      "recall_hi": 0.0,
+      "found": [],
+      "missed": [
+        "Bingley to take possession before Michaelmas (29 Sept)",
+        "Miss Bingley will see Georgiana in January",
+        "none of the party will return this winter",
+        "Caroline hopes their Christmas in Hertfordshire will be gay",
+        "he comes back no more this winter",
+        "if he returns no more this winter",
+        "Bingley must be down again in the summer",
+        "Charlotte: father and Maria coming in March",
+        "invitation to a tour of pleasure in the summer",
+        "Lady Catherine going to London early in June",
+        "Lydia: what one wears this summer",
+        "Lydia: Brighton for the summer",
+        "no talk of Bingley at Netherfield in the summer",
+        "husbands before the winter is over",
+        "Wickham will shoot on the first of September",
+        "people say Bingley will quit Netherfield at Michaelmas",
+        "she will remain there till Christmas",
+        "all to come to Pemberley at Christmas"
+      ]
+    }
+  },
+  "reach": {
+    "past_median_months": 6.75,
+    "past_before_story_begins": 6,
+    "past_into_story": 16,
+    "future_median_months": 1.2,
+    "longest_back": {
+      "chapter": 33,
+      "direction": "past",
+      "note": "Fitzwilliam: Darcy and Bingley together the whole of last summer, before the story",
+      "reach_months": 10.3,
+      "before_story": true
+    }
+  },
+  "volumes": {
+    "I": {
+      "chapters": "1-23",
+      "words": 40904,
+      "present_months": [
+        2.57,
+        3.0
+      ],
+      "flashbacks_per_10k": 18.82,
+      "flashbacks_hi": 3,
+      "looks_back": 3,
+      "looks_forward": 6,
+      "labels": {
+        "jump": 15,
+        "iterative": 3,
+        "continuous": 3,
+        "anchored": 2,
+        "unmarked": 0
+      }
+    },
+    "II": {
+      "chapters": "24-42",
+      "words": 33805,
+      "present_months": [
+        3.0,
+        10.8
+      ],
+      "flashbacks_per_10k": 24.85,
+      "flashbacks_hi": 15,
+      "looks_back": 7,
+      "looks_forward": 7,
+      "labels": {
+        "jump": 14,
+        "iterative": 3,
+        "continuous": 1,
+        "anchored": 1,
+        "unmarked": 0
+      }
+    },
+    "III": {
+      "chapters": "43-61",
+      "words": 46718,
+      "present_months": [
+        11.0,
+        11.03
+      ],
+      "flashbacks_per_10k": 28.04,
+      "flashbacks_hi": 8,
+      "looks_back": 12,
+      "looks_forward": 5,
+      "labels": {
+        "jump": 14,
+        "iterative": 2,
+        "continuous": 2,
+        "anchored": 1,
+        "unmarked": 0
+      }
+    }
+  },
+  "reach_items": [
+    {
+      "chapter": 1,
+      "direction": "future",
+      "note": "Bingley to take possession before Michaelmas (29 Sept)",
+      "reach_months": 1.6,
+      "before_story": false
+    },
+    {
+      "chapter": 8,
+      "direction": "past",
+      "note": "Miss Darcy 'since the spring' before the story begins",
+      "reach_months": 8.6,
+      "before_story": true
+    },
+    {
+      "chapter": 10,
+      "direction": "future",
+      "note": "Miss Bingley will see Georgiana in January",
+      "reach_months": 1.4,
+      "before_story": false
+    },
+    {
+      "chapter": 13,
+      "direction": "past",
+      "note": "Collins's letter dated 15th October, read a month later",
+      "reach_months": 1.1,
+      "before_story": false
+    },
+    {
+      "chapter": 13,
+      "direction": "past",
+      "note": "Collins ordained at Easter, before the story begins",
+      "reach_months": 7.6,
+      "before_story": true
+    },
+    {
+      "chapter": 21,
+      "direction": "future",
+      "note": "none of the party will return this winter",
+      "reach_months": 1.0,
+      "before_story": false
+    },
+    {
+      "chapter": 21,
+      "direction": "future",
+      "note": "Caroline hopes their Christmas in Hertfordshire will be gay",
+      "reach_months": 0.8,
+      "before_story": false
+    },
+    {
+      "chapter": 21,
+      "direction": "future",
+      "note": "he comes back no more this winter",
+      "reach_months": 1.0,
+      "before_story": false
+    },
+    {
+      "chapter": 21,
+      "direction": "future",
+      "note": "if he returns no more this winter",
+      "reach_months": 1.0,
+      "before_story": false
+    },
+    {
+      "chapter": 24,
+      "direction": "future",
+      "note": "Bingley must be down again in the summer",
+      "reach_months": 6.5,
+      "before_story": false
+    },
+    {
+      "chapter": 26,
+      "direction": "future",
+      "note": "Charlotte: father and Maria coming in March",
+      "reach_months": 1.1,
+      "before_story": false
+    },
+    {
+      "chapter": 27,
+      "direction": "past",
+      "note": "'Last Christmas you were afraid'",
+      "reach_months": 2.2,
+      "before_story": false
+    },
+    {
+      "chapter": 27,
+      "direction": "future",
+      "note": "invitation to a tour of pleasure in the summer",
+      "reach_months": 4.0,
+      "before_story": false
+    },
+    {
+      "chapter": 32,
+      "direction": "past",
+      "note": "when she had seen him last in Hertfordshire, in November",
+      "reach_months": 4.4,
+      "before_story": false
+    },
+    {
+      "chapter": 33,
+      "direction": "past",
+      "note": "Fitzwilliam: Darcy and Bingley together the whole of last summer, before the story",
+      "reach_months": 10.3,
+      "before_story": true
+    },
+    {
+      "chapter": 35,
+      "direction": "past",
+      "note": "Darcy's letter: Wickham at Ramsgate last summer",
+      "reach_months": 9.7,
+      "before_story": true
+    },
+    {
+      "chapter": 35,
+      "direction": "past",
+      "note": "Darcy's letter: Georgiana at Ramsgate last summer",
+      "reach_months": 9.7,
+      "before_story": true
+    },
+    {
+      "chapter": 37,
+      "direction": "future",
+      "note": "Lady Catherine going to London early in June",
+      "reach_months": 1.0,
+      "before_story": false
+    },
+    {
+      "chapter": 37,
+      "direction": "past",
+      "note": "Lady Catherine: Georgiana at Ramsgate last summer",
+      "reach_months": 10.0,
+      "before_story": true
+    },
+    {
+      "chapter": 38,
+      "direction": "past",
+      "note": "Collins's thanks for the kindness of the winter",
+      "reach_months": 5.2,
+      "before_story": false
+    },
+    {
+      "chapter": 39,
+      "direction": "future",
+      "note": "Lydia: what one wears this summer",
+      "reach_months": 1.2,
+      "before_story": false
+    },
+    {
+      "chapter": 39,
+      "direction": "future",
+      "note": "Lydia: Brighton for the summer",
+      "reach_months": 1.2,
+      "before_story": false
+    },
+    {
+      "chapter": 40,
+      "direction": "future",
+      "note": "no talk of Bingley at Netherfield in the summer",
+      "reach_months": 0.3,
+      "before_story": false
+    },
+    {
+      "chapter": 44,
+      "direction": "past",
+      "note": "'We have not met since the 26th of November'",
+      "reach_months": 8.1,
+      "before_story": false
+    },
+    {
+      "chapter": 45,
+      "direction": "past",
+      "note": "Miss Bingley: so altered since the winter",
+      "reach_months": 7.5,
+      "before_story": false
+    },
+    {
+      "chapter": 48,
+      "direction": "past",
+      "note": "Collins: a certain event of last November (the refused proposal)",
+      "reach_months": 8.4,
+      "before_story": false
+    },
+    {
+      "chapter": 48,
+      "direction": "past",
+      "note": "Mr Bennet: your advice to me last May",
+      "reach_months": 2.7,
+      "before_story": false
+    },
+    {
+      "chapter": 49,
+      "direction": "past",
+      "note": "Lydia was only sixteen last June",
+      "reach_months": 1.5,
+      "before_story": false
+    },
+    {
+      "chapter": 51,
+      "direction": "future",
+      "note": "husbands before the winter is over",
+      "reach_months": 5.0,
+      "before_story": false
+    },
+    {
+      "chapter": 51,
+      "direction": "future",
+      "note": "Wickham will shoot on the first of September",
+      "reach_months": 1.0,
+      "before_story": false
+    },
+    {
+      "chapter": 53,
+      "direction": "future",
+      "note": "people say Bingley will quit Netherfield at Michaelmas",
+      "reach_months": 1.9,
+      "before_story": false
+    },
+    {
+      "chapter": 53,
+      "direction": "past",
+      "note": "when Bingley went to town last winter",
+      "reach_months": 8.1,
+      "before_story": false
+    },
+    {
+      "chapter": 54,
+      "direction": "future",
+      "note": "she will remain there till Christmas",
+      "reach_months": 4.8,
+      "before_story": false
+    },
+    {
+      "chapter": 55,
+      "direction": "past",
+      "note": "Jane in town last spring",
+      "reach_months": 5.0,
+      "before_story": false
+    },
+    {
+      "chapter": 55,
+      "direction": "past",
+      "note": "when he went to town last November",
+      "reach_months": 8.1,
+      "before_story": false
+    },
+    {
+      "chapter": 56,
+      "direction": "past",
+      "note": "Lady Catherine: my attentions to you last spring",
+      "reach_months": 4.0,
+      "before_story": false
+    },
+    {
+      "chapter": 58,
+      "direction": "past",
+      "note": "Darcy: your feelings last April",
+      "reach_months": 3.8,
+      "before_story": false
+    },
+    {
+      "chapter": 58,
+      "direction": "past",
+      "note": "Elizabeth: my information last spring",
+      "reach_months": 4.0,
+      "before_story": false
+    },
+    {
+      "chapter": 58,
+      "direction": "past",
+      "note": "Jane in town three months last winter",
+      "reach_months": 6.0,
+      "before_story": false
+    },
+    {
+      "chapter": 60,
+      "direction": "future",
+      "note": "all to come to Pemberley at Christmas",
+      "reach_months": 4.8,
+      "before_story": false
+    }
+  ]
+}

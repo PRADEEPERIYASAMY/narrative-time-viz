@@ -1,0 +1,62 @@
+chapter,volume,words,label,story_days,story_days_narration,jump_cues,flashbacks,flashbacks_hi
+1,I,847,jump,7,,next week (7 d),0,0
+2,I,796,iterative,,,,0,0
+3,I,1692,jump,1,1,the following day (1 d),4,0
+4,I,1054,anchored,,,,6,0
+5,I,948,jump,,,,5,1
+6,I,2340,continuous,,,,3,0
+7,I,1979,jump,2,2,the next morning (1 d); the next morning (1 d),4,0
+8,I,1927,iterative,,,,0,0
+9,I,1726,continuous,,,,3,0
+10,I,2200,jump,8,,next week (7 d); the next day (1 d),2,0
+11,I,1589,continuous,,,,0,0
+12,I,669,jump,3,3,the next morning (1 d); the following day (1 d); the morrow (1 d),2,0
+13,I,1669,jump,35,,the next morning (1 d),3,1
+14,I,1117,anchored,,,,6,0
+15,I,1690,jump,3,3,the next morning (1 d); the next day (1 d); the next evening (1 d),9,0
+16,I,3349,jump,,,,7,0
+17,I,1273,jump,1,1,the next day (1 d),5,0
+18,I,5166,jump,1.04,1.04,an hour after (0.04 d); the next day (1 d),7,0
+19,I,1910,jump,1,1,the next day (1 d),0,0
+20,I,1642,iterative,,,,2,0
+21,I,1989,jump,1,1,the morrow (1 d),0,0
+22,I,1721,jump,2,2,the next morning (1 d); on the morrow (1 d),4,1
+23,I,1611,jump,37,37,a week elapsed (7 d); a month passed (30 d),5,0
+24,II,1925,iterative,,,,0,0
+25,II,1506,continuous,,,,5,1
+26,II,2327,jump,28,28,four weeks passed (28 d),3,1
+27,II,1254,jump,1,1,the next day (1 d),0,0
+28,II,1450,jump,3,3,the next day (1 d); the next day (1 d); the next day (1 d),1,1
+29,II,2378,jump,2,2,next morning (1 d); the morrow (1 d),0,0
+30,II,1226,jump,1,1,following morning (1 d),2,0
+31,II,1535,jump,7,7,a week after (7 d),7,0
+32,II,1498,jump,1,1,the next morning (1 d),2,0
+33,II,1851,iterative,,,,3,0
+34,II,2085,jump,,,,5,0
+35,II,3018,jump,1,1,the next morning (1 d),9,1
+36,II,1968,jump,7,7,next week (7 d),18,6
+37,II,1370,jump,367,367,the next morning (1 d); a day went by (1 d); next year (365 d),6,1
+38,II,1033,anchored,,,,2,0
+39,II,1624,iterative,,,,6,0
+40,II,1669,jump,2,1,the next morning (1 d); next day (1 d),1,1
+41,II,2264,jump,1,1,the next morning (1 d),6,2
+42,II,1824,jump,16,16,a fortnight later (14 d); the next morning (1 d); the next morning (1 d),8,1
+43,III,4832,jump,,,,15,2
+44,III,2334,jump,1,1,the following morning (1 d),13,2
+45,III,1726,continuous,,,,12,2
+46,III,2995,jump,2,2,a day later (1 d); a day later (1 d),7,0
+47,III,4075,jump,2,2,the next day (1 d); next day (1 d),5,0
+48,III,2248,jump,1,1,the next morning (1 d),13,0
+49,III,2242,jump,2,,two days after (2 d),3,1
+50,III,2197,anchored,,,,8,0
+51,III,2074,jump,,,,3,1
+52,III,3026,jump,4,4,one day after (1 d); the next morning (1 d); the next day (1 d); the next day (1 d),11,0
+53,III,2940,continuous,,,,13,0
+54,III,1594,jump,1,1,the next day (1 d),0,0
+55,III,2332,jump,2,2,a few days after (1 d); next morning (1 d),3,0
+56,III,2728,jump,7,7,a week after (7 d),1,0
+57,III,1652,jump,1,1,the next morning (1 d),7,0
+58,III,2430,jump,0.04,,an hour after (0.04 d),13,0
+59,III,2467,jump,2,1,the next morning (1 d); the morrow (1 d),0,0
+60,III,1588,iterative,,,,2,0
+61,III,1238,iterative,,,,2,0
