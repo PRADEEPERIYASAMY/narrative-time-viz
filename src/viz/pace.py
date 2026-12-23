@@ -25,6 +25,7 @@ import statistics
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from .data import heading
 from .style import AXIS, BLUE, FONT, GRID, INK, INK2, LABEL_COLORS, LABEL_TEXT, MUTED, SURFACE, YELLOW
 from .timeline import LABEL_ORDER, format_days
 
@@ -102,7 +103,7 @@ def build_pace(data: dict) -> go.Figure:
 
     untimed = sum(1 for s in data["scenes"] if not s.get("pace"))
     fig.update_layout(
-        title=dict(text=f"{data['title']} ({data['author']}, {data['year']}): pace and density",
+        title=dict(text=heading(data, "pace and density"),
                    x=0.01, xanchor="left", font=dict(size=15, color=INK)),
         height=560, paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
         font=dict(family=FONT, size=12, color=INK2), margin=dict(l=80, r=20, t=70, b=110),

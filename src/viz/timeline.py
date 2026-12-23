@@ -24,7 +24,7 @@ import math
 
 import plotly.graph_objects as go
 
-from .data import page_at
+from .data import heading, page_at
 from .style import AXIS, FONT, GRID, INK, INK2, LABEL_COLORS, LABEL_TEXT, MUTED, SURFACE
 
 LANES = ["flashbacks", "flash-forwards", "forward jumps", "dates & years", "story time stated", "scenes"]
@@ -138,7 +138,7 @@ def build_timeline(data: dict, lanes: set | None = None, label_scenes: bool | No
                            "original page %{customdata[3]}<br><i>%{customdata[1]}</i><extra></extra>"),
         ))
 
-    title = f"{data['title']} ({data['author']}, {data['year']}): narrative timeline"
+    title = heading(data, "narrative timeline")
     fig.update_layout(
         title=dict(text=title, x=0.01, xanchor="left", font=dict(size=15, color=INK)),
         barmode="overlay", bargap=0.35, height=430,

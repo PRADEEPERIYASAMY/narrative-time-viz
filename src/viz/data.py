@@ -60,6 +60,12 @@ def pretty_author(author: str) -> str:
     return _title_case(author)
 
 
+def heading(data: dict, what: str) -> str:
+    """A figure's title: the reader's title, author, and year, then the view
+    ("Oliver Twist (Charles Dickens, 1837): flashback map")."""
+    return f"{pretty_title(data['title'])} ({pretty_author(data['author'])}, {data['year']}): {what}"
+
+
 def connect(db_path=config.DB_PATH) -> sqlite3.Connection:
     """Read-only, so the dashboard can run while the engine writes."""
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=60, check_same_thread=False)

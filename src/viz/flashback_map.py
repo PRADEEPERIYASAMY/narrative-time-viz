@@ -19,6 +19,7 @@ Three rows on the novel's length:
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from .data import heading
 from .style import AXIS, BLUE, FONT, GRID, INK, INK2, MUTED, NEUTRAL, ORANGE, SURFACE
 
 BINS = 100
@@ -94,7 +95,7 @@ def build_flashback_map(data: dict, scale: str = "scene", min_confidence: float 
     note = (f"{kept} of {len(measured)} high-confidence flashbacks still stand out at {scale} scale"
             if measured else f"{scale} scale not measurable in this novel")
     fig.update_layout(
-        title=dict(text=f"{data['title']} ({data['author']}, {data['year']}): flashback map",
+        title=dict(text=heading(data, "flashback map"),
                    x=0.01, xanchor="left", font=dict(size=15, color=INK)),
         height=580, barmode="overlay", bargap=0.2, paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
         font=dict(family=FONT, size=12, color=INK2), margin=dict(l=110, r=20, t=70, b=140),
