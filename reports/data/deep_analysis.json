@@ -316,6 +316,318 @@
       ]
     },
     {
+      "filename": "1826.txt",
+      "short": "The Last Man",
+      "title": "The Last Man",
+      "author": "Mary W. Shelley",
+      "year": 1826,
+      "form": "first person from the future: a prophecy of the 2090s, framed as Sibylline leaves",
+      "words": 174467,
+      "scenes": 31,
+      "paginated": false,
+      "label_mix": {
+        "jump": 25,
+        "iterative": 5,
+        "continuous": 0,
+        "anchored": 1,
+        "unmarked": 0
+      },
+      "opening_label": "jump",
+      "timed_scenes": 20,
+      "median_pace": 0.405,
+      "fastest_scene": [
+        9,
+        "CHAPTER VII.",
+        32.08
+      ],
+      "slowest_scene": [
+        14,
+        "CHAPTER II.",
+        0.141
+      ],
+      "longest_stated_scene": {
+        "scene": 9,
+        "division": "CHAPTER VII.",
+        "days": 153
+      },
+      "stated_days_total": 513.5,
+      "flashbacks": 429,
+      "flashforwards": 52,
+      "high_confidence_flashbacks": 25,
+      "survival_hi_flashbacks": {
+        "word": [
+          22,
+          25
+        ],
+        "paragraph": null,
+        "passage": [
+          9,
+          25
+        ],
+        "scene": [
+          8,
+          25
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 89.4,
+        "events": 8
+      },
+      "top_flashback_cues": [
+        [
+          "until now",
+          5
+        ],
+        [
+          "recalled",
+          5
+        ],
+        [
+          "i remembered",
+          4
+        ],
+        [
+          "years ago",
+          3
+        ],
+        [
+          "formerly",
+          2
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "the following day",
+          6
+        ],
+        [
+          "the following morning",
+          6
+        ],
+        [
+          "the next day",
+          5
+        ],
+        [
+          "after an interval",
+          5
+        ],
+        [
+          "after a time",
+          2
+        ]
+      ],
+      "absolute_references": 28,
+      "measures": {
+        "past_perfect_share": 0.1521,
+        "present_share": 0.095,
+        "flashbacks_hi_per_10k_words": 1.433,
+        "flashforwards_per_10k_words": 2.981,
+        "flashback_visible_scene": 0.296,
+        "forward_jump_per_10k": 2.694,
+        "absolute_per_10k": 1.49,
+        "frequency_per_10k": 5.446,
+        "seasonal_per_10k": 2.293,
+        "abruptness_per_10k": 3.096,
+        "recollection_per_10k": 0.688,
+        "median_pace": 0.4052,
+        "timed_share": 0.6452,
+        "first_person_per_1k": 30.5145,
+        "dialogue_share": 0.1124
+      },
+      "percentiles": {
+        "past_perfect_share": 74,
+        "present_share": 17,
+        "flashbacks_hi_per_10k_words": 52,
+        "flashforwards_per_10k_words": 45,
+        "flashback_visible_scene": 56,
+        "forward_jump_per_10k": 43,
+        "absolute_per_10k": 55,
+        "frequency_per_10k": 82,
+        "seasonal_per_10k": 86,
+        "abruptness_per_10k": 69,
+        "recollection_per_10k": 61,
+        "median_pace": 22,
+        "timed_share": 75,
+        "first_person_per_1k": 76,
+        "dialogue_share": 6
+      },
+      "most_distinctive": [
+        {
+          "measure": "dialogue (share of sentences)",
+          "percentile": 6
+        },
+        {
+          "measure": "seasonal cues",
+          "percentile": 86
+        },
+        {
+          "measure": "present tense (share of verbs)",
+          "percentile": 17
+        },
+        {
+          "measure": "iterative cues (\"used to\")",
+          "percentile": 82
+        }
+      ]
+    },
+    {
+      "filename": "1837.txt",
+      "short": "Oliver Twist",
+      "title": "OLIVER TWIST OR THE PARISH BOY'S PROGRESS",
+      "author": "CHARLES DICKENS",
+      "year": 1837,
+      "form": "third-person omniscience, written for monthly serial parts",
+      "words": 157154,
+      "scenes": 53,
+      "paginated": false,
+      "label_mix": {
+        "jump": 25,
+        "iterative": 15,
+        "continuous": 7,
+        "anchored": 6,
+        "unmarked": 0
+      },
+      "opening_label": "anchored",
+      "timed_scenes": 21,
+      "median_pace": 0.418,
+      "fastest_scene": [
+        53,
+        "CHAPTER LIII",
+        58.86
+      ],
+      "slowest_scene": [
+        39,
+        "CHAPTER XXXIX",
+        0.191
+      ],
+      "longest_stated_scene": {
+        "scene": 2,
+        "division": "CHAPTER II",
+        "days": 182
+      },
+      "stated_days_total": 307.0,
+      "flashbacks": 262,
+      "flashforwards": 40,
+      "high_confidence_flashbacks": 18,
+      "survival_hi_flashbacks": {
+        "word": [
+          15,
+          18
+        ],
+        "paragraph": null,
+        "passage": [
+          7,
+          18
+        ],
+        "scene": [
+          2,
+          18
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 93.2,
+        "events": 4
+      },
+      "top_flashback_cues": [
+        [
+          "previously",
+          5
+        ],
+        [
+          "recollected",
+          4
+        ],
+        [
+          "had happened",
+          2
+        ],
+        [
+          "long ago",
+          2
+        ],
+        [
+          "years before",
+          1
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "next morning",
+          10
+        ],
+        [
+          "next day",
+          9
+        ],
+        [
+          "before long",
+          4
+        ],
+        [
+          "the next morning",
+          3
+        ],
+        [
+          "the next day",
+          3
+        ]
+      ],
+      "absolute_references": 20,
+      "measures": {
+        "past_perfect_share": 0.0873,
+        "present_share": 0.1512,
+        "flashbacks_hi_per_10k_words": 1.145,
+        "flashforwards_per_10k_words": 2.545,
+        "flashback_visible_scene": 0.279,
+        "forward_jump_per_10k": 2.736,
+        "absolute_per_10k": 1.273,
+        "frequency_per_10k": 3.054,
+        "seasonal_per_10k": 0.509,
+        "abruptness_per_10k": 2.673,
+        "recollection_per_10k": 0.509,
+        "median_pace": 0.4176,
+        "timed_share": 0.3962,
+        "first_person_per_1k": 10.6134,
+        "dialogue_share": 0.3746
+      },
+      "percentiles": {
+        "past_perfect_share": 26,
+        "present_share": 47,
+        "flashbacks_hi_per_10k_words": 41,
+        "flashforwards_per_10k_words": 34,
+        "flashback_visible_scene": 51,
+        "forward_jump_per_10k": 46,
+        "absolute_per_10k": 49,
+        "frequency_per_10k": 30,
+        "seasonal_per_10k": 30,
+        "abruptness_per_10k": 57,
+        "recollection_per_10k": 49,
+        "median_pace": 28,
+        "timed_share": 39,
+        "first_person_per_1k": 34,
+        "dialogue_share": 52
+      },
+      "most_distinctive": [
+        {
+          "measure": "past perfect (share of verbs)",
+          "percentile": 26
+        },
+        {
+          "measure": "pace (story days / 1,000 words)",
+          "percentile": 28
+        },
+        {
+          "measure": "iterative cues (\"used to\")",
+          "percentile": 30
+        },
+        {
+          "measure": "seasonal cues",
+          "percentile": 30
+        }
+      ]
+    },
+    {
       "filename": "1847.txt",
       "short": "Wuthering Heights",
       "title": "Wuthering Heights",
@@ -468,6 +780,165 @@
         {
           "measure": "iterative cues (\"used to\")",
           "percentile": 84
+        }
+      ]
+    },
+    {
+      "filename": "1855.txt",
+      "short": "Westward Ho!",
+      "title": "Westward Ho!",
+      "author": "Charles Kingsley",
+      "year": 1855,
+      "form": "third-person historical romance of the 1570s-1580s, with a narrator in the present",
+      "words": 251201,
+      "scenes": 42,
+      "paginated": false,
+      "label_mix": {
+        "jump": 33,
+        "iterative": 3,
+        "continuous": 3,
+        "anchored": 3,
+        "unmarked": 0
+      },
+      "opening_label": "continuous",
+      "timed_scenes": 30,
+      "median_pace": 1.046,
+      "fastest_scene": [
+        21,
+        "CHAPTER XVI THE MOST CHIVALROUS ADVENTURE OF THE GOOD SHIP ROSE",
+        5567.36
+      ],
+      "slowest_scene": [
+        5,
+        "CHAPTER V CLOVELLY COURT IN THE OLDEN TIME",
+        0.097
+      ],
+      "longest_stated_scene": {
+        "scene": 27,
+        "division": "CHAPTER XXI HOW THEY TOOK THE COMMUNION UNDER THE TREE AT HIGUEROTE",
+        "days": 20078.08
+      },
+      "stated_days_total": 59186.5,
+      "flashbacks": 403,
+      "flashforwards": 45,
+      "high_confidence_flashbacks": 38,
+      "survival_hi_flashbacks": {
+        "word": [
+          37,
+          38
+        ],
+        "paragraph": [
+          22,
+          38
+        ],
+        "passage": [
+          13,
+          38
+        ],
+        "scene": [
+          5,
+          38
+        ]
+      },
+      "densest_flashback_window": {
+        "start_pct": 3.6,
+        "events": 9
+      },
+      "top_flashback_cues": [
+        [
+          "in those days",
+          9
+        ],
+        [
+          "years before",
+          9
+        ],
+        [
+          "years ago",
+          6
+        ],
+        [
+          "had happened",
+          5
+        ],
+        [
+          "long ago",
+          4
+        ]
+      ],
+      "top_jump_cues": [
+        [
+          "the next day",
+          11
+        ],
+        [
+          "the next morning",
+          9
+        ],
+        [
+          "next morning",
+          8
+        ],
+        [
+          "next day",
+          6
+        ],
+        [
+          "a month after",
+          3
+        ]
+      ],
+      "absolute_references": 65,
+      "measures": {
+        "past_perfect_share": 0.1206,
+        "present_share": 0.1633,
+        "flashbacks_hi_per_10k_words": 1.513,
+        "flashforwards_per_10k_words": 1.791,
+        "flashback_visible_scene": 0.189,
+        "forward_jump_per_10k": 3.663,
+        "absolute_per_10k": 1.911,
+        "frequency_per_10k": 3.782,
+        "seasonal_per_10k": 0.796,
+        "abruptness_per_10k": 2.15,
+        "recollection_per_10k": 0.398,
+        "median_pace": 1.0457,
+        "timed_share": 0.7143,
+        "first_person_per_1k": 13.0667,
+        "dialogue_share": 0.4278
+      },
+      "percentiles": {
+        "past_perfect_share": 49,
+        "present_share": 58,
+        "flashbacks_hi_per_10k_words": 57,
+        "flashforwards_per_10k_words": 17,
+        "flashback_visible_scene": 19,
+        "forward_jump_per_10k": 68,
+        "absolute_per_10k": 70,
+        "frequency_per_10k": 48,
+        "seasonal_per_10k": 53,
+        "abruptness_per_10k": 40,
+        "recollection_per_10k": 34,
+        "median_pace": 75,
+        "timed_share": 84,
+        "first_person_per_1k": 39,
+        "dialogue_share": 79
+      },
+      "most_distinctive": [
+        {
+          "measure": "scenes stating a story time",
+          "percentile": 84
+        },
+        {
+          "measure": "flash-forwards",
+          "percentile": 17
+        },
+        {
+          "measure": "flashbacks surviving at scene scale",
+          "percentile": 19
+        },
+        {
+          "measure": "dialogue (share of sentences)",
+          "percentile": 79
         }
       ]
     },
@@ -1495,121 +1966,121 @@
     }
   ],
   "flashback_audit": {
-    "items": 75,
-    "unclear": 0,
+    "items": 102,
+    "unclear": 1,
     "flashbacks": {
-      "correct": 25,
-      "judged": 60,
-      "precision": 0.417,
+      "correct": 34,
+      "judged": 80,
+      "precision": 0.425,
       "ci": [
-        0.301,
-        0.543
+        0.323,
+        0.534
       ],
-      "lenient": 0.633
+      "lenient": 0.625
     },
     "flashforwards": {
-      "correct": 1,
-      "judged": 15,
-      "precision": 0.067,
+      "correct": 2,
+      "judged": 21,
+      "precision": 0.095,
       "ci": [
-        0.012,
-        0.298
+        0.027,
+        0.289
       ],
-      "lenient": 0.067
+      "lenient": 0.095
     },
     "flashbacks_by_confidence": {
       "0.6": {
-        "correct": 7,
-        "judged": 28,
-        "precision": 0.25,
+        "correct": 11,
+        "judged": 37,
+        "precision": 0.297,
         "ci": [
-          0.127,
-          0.434
+          0.175,
+          0.458
         ],
-        "lenient": 0.429
+        "lenient": 0.459
       },
       "0.8": {
-        "correct": 8,
-        "judged": 18,
-        "precision": 0.444,
+        "correct": 9,
+        "judged": 23,
+        "precision": 0.391,
         "ci": [
-          0.246,
-          0.663
+          0.222,
+          0.592
         ],
-        "lenient": 0.778
+        "lenient": 0.696
       },
       "1.0": {
-        "correct": 10,
-        "judged": 14,
-        "precision": 0.714,
+        "correct": 14,
+        "judged": 20,
+        "precision": 0.7,
         "ci": [
-          0.454,
-          0.883
+          0.481,
+          0.855
         ],
-        "lenient": 0.857
+        "lenient": 0.85
       }
     },
     "flashbacks_high_confidence": {
-      "correct": 18,
-      "judged": 32,
-      "precision": 0.562,
+      "correct": 23,
+      "judged": 43,
+      "precision": 0.535,
       "ci": [
-        0.393,
-        0.718
+        0.389,
+        0.675
       ],
-      "lenient": 0.812
+      "lenient": 0.767
     },
     "flashbacks_by_signal": {
       "tense_reversal": {
-        "correct": 25,
-        "judged": 60,
-        "precision": 0.417,
+        "correct": 34,
+        "judged": 80,
+        "precision": 0.425,
         "ci": [
-          0.301,
-          0.543
+          0.323,
+          0.534
         ],
-        "lenient": 0.633
+        "lenient": 0.625
       },
       "cue": {
-        "correct": 18,
-        "judged": 32,
-        "precision": 0.562,
+        "correct": 23,
+        "judged": 43,
+        "precision": 0.535,
         "ci": [
-          0.393,
-          0.718
+          0.389,
+          0.675
         ],
-        "lenient": 0.812
+        "lenient": 0.767
       },
       "sustained": {
-        "correct": 17,
-        "judged": 42,
-        "precision": 0.405,
+        "correct": 25,
+        "judged": 57,
+        "precision": 0.439,
         "ci": [
-          0.27,
-          0.555
+          0.318,
+          0.567
         ],
-        "lenient": 0.571
+        "lenient": 0.596
       }
     },
     "flashbacks_in_dialogue": {
-      "correct": 5,
-      "judged": 9,
-      "precision": 0.556,
+      "correct": 7,
+      "judged": 12,
+      "precision": 0.583,
       "ci": [
-        0.267,
-        0.811
+        0.32,
+        0.807
       ],
-      "lenient": 0.667
+      "lenient": 0.75
     },
     "flashbacks_in_narration": {
-      "correct": 20,
-      "judged": 51,
-      "precision": 0.392,
+      "correct": 27,
+      "judged": 68,
+      "precision": 0.397,
       "ci": [
-        0.27,
-        0.529
+        0.289,
+        0.516
       ],
-      "lenient": 0.627
+      "lenient": 0.603
     },
     "by_novel": {
       "Fleetwood": {
@@ -1632,6 +2103,26 @@
         ],
         "lenient": 0.571
       },
+      "The Last Man": {
+        "correct": 5,
+        "judged": 7,
+        "precision": 0.714,
+        "ci": [
+          0.359,
+          0.918
+        ],
+        "lenient": 0.714
+      },
+      "Oliver Twist": {
+        "correct": 1,
+        "judged": 7,
+        "precision": 0.143,
+        "ci": [
+          0.026,
+          0.513
+        ],
+        "lenient": 0.286
+      },
       "Wuthering Heights": {
         "correct": 2,
         "judged": 7,
@@ -1641,6 +2132,16 @@
           0.641
         ],
         "lenient": 0.429
+      },
+      "Westward Ho!": {
+        "correct": 3,
+        "judged": 6,
+        "precision": 0.5,
+        "ci": [
+          0.188,
+          0.812
+        ],
+        "lenient": 0.833
       },
       "Lady Audley's Secret": {
         "correct": 4,
@@ -1716,18 +2217,22 @@
     "flashback_errors": [
       [
         "back-reference",
-        13
+        16
       ],
       [
         "subordinate clause",
-        9
+        11
       ],
       [
         "sequence",
-        5
+        7
       ],
       [
         "conditional",
+        5
+      ],
+      [
+        "generic",
         3
       ],
       [
@@ -1739,10 +2244,6 @@
         1
       ],
       [
-        "generic",
-        1
-      ],
-      [
         "backshift",
         1
       ]
@@ -1750,22 +2251,22 @@
     "flashforward_errors": [
       [
         "plan or expectation",
-        5
+        7
       ],
       [
         "conditional",
-        5
+        7
       ],
       [
         "modal",
         2
       ],
       [
-        "habitual would",
-        1
+        "forward jump",
+        2
       ],
       [
-        "forward jump",
+        "habitual would",
         1
       ]
     ]

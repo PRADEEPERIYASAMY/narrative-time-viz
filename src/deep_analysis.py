@@ -3,29 +3,37 @@ Phase 4 deep analysis (SOW: "run the full pipeline on 5-10 representative
 novels (covering different decades, authors, styles); generate final
 visualizations for each").
 
-The ten novels: the Weeks 11-12 publication set plus Pride and Prejudice,
-which brings in the 1810s and free indirect discourse. Together they span
-1805-1897, six women and four men, and ten different ways of telling time
-(memoir, free indirect, frame narration, sensation plot, dream fantasy,
-present tense, animal autobiography, supernatural tale, diary, documents).
+The thirteen novels: the Weeks 11-12 publication set plus Pride and
+Prejudice (Weeks 13-14), which brings in the 1810s and free indirect
+discourse, and, at the Weeks 15-16 supervisor meeting's request, a novel
+for each decade the ten left out: The Last Man (1826), Oliver Twist
+(1837), and Westward Ho! (1855). Together they cover every decade of the
+century and thirteen ways of telling time (memoir, free indirect, a
+prophecy narrated from the future, serial omniscience, frame narration,
+historical romance, sensation plot, dream fantasy, present tense, animal
+autobiography, supernatural tale, diary, documents). The SOW asks for 5-10;
+the three beyond ten were the supervisor's request.
 
 For each novel this writes a profile placing every temporal measure within
 the 91-novel corpus (percentile), its scene, flashback, and cue details,
-and its final figures (all three views, SVG/PDF/PNG); across the ten, a
+and its final figures (all three views, SVG/PDF/PNG); across the set, a
 "temporal fingerprint" heat map. It also checks the flashback detector by
-hand: --audit-sample draws a stratified sample of detections from these
-novels into reports/data/flashback_audit.csv to be judged, and every later
-run scores the judgments (precision by confidence tier).
+hand: the audit is drawn in fixed rounds (AUDIT_ROUNDS: the first ten
+novels in Weeks 13-14, the three added novels in Weeks 15-16) into
+reports/data/flashback_audit.csv to be judged, and every later run scores
+the judgments (precision by confidence tier).
 
-    python -m src.deep_analysis --audit-sample   # once: draw the sample to judge
+    python -m src.deep_analysis --audit-extend   # append rounds not yet drawn (keeps judgments)
+    python -m src.deep_analysis --audit-sample   # redraw every round (overwrites judgments)
     python -m src.deep_analysis                  # profiles, figures, audit scores
-    python -m src.deep_analysis --no-export      # skip the 90 static exports
+    python -m src.deep_analysis --no-export      # skip the 117 static exports
 
 Needs reports/data/temporal_novel_stats.csv, gender_time_by_novel.csv, and
 pace_by_novel.csv (analyze_temporal_corpus, analyze_gender_time,
 analyze_pace). Writes reports/data/deep_analysis.json and
 deep_analysis_profiles.csv, reports/figures/phase4/, and
-reports/figures/weeks-13-14/.
+reports/figures/weeks-15-16/ (the Weeks 13-14 run's figures stay in
+reports/figures/weeks-13-14/).
 """
 import argparse
 import csv
@@ -51,11 +59,12 @@ OUT_JSON = DATA / "deep_analysis.json"
 OUT_CSV = DATA / "deep_analysis_profiles.csv"
 AUDIT = DATA / "flashback_audit.csv"
 FIG_FINAL = config.ROOT / "reports" / "figures" / "phase4"
-FIG = config.ROOT / "reports" / "figures" / "weeks-13-14"
+FIG = config.ROOT / "reports" / "figures" / "weeks-15-16"
 
 # filename -> short title, in publication order
 DEEP_SET = {
-    "1805.txt": "Fleetwood", "1813.txt": "Pride and Prejudice", "1847.txt": "Wuthering Heights",
+    "1805.txt": "Fleetwood", "1813.txt": "Pride and Prejudice", "1826.txt": "The Last Man",
+    "1837.txt": "Oliver Twist", "1847.txt": "Wuthering Heights", "1855.txt": "Westward Ho!",
     "1862.txt": "Lady Audley's Secret", "1865.txt": "Alice", "1870.txt": "Red as a Rose is She",
     "1877.txt": "Black Beauty", "1886.txt": "A Phantom Lover", "1892.txt": "Diary of a Nobody",
     "1897.txt": "Dracula",
@@ -63,7 +72,10 @@ DEEP_SET = {
 FORMS = {
     "1805.txt": "first-person memoir, told from old age",
     "1813.txt": "third person, free indirect discourse, letters",
+    "1826.txt": "first person from the future: a prophecy of the 2090s, framed as Sibylline leaves",
+    "1837.txt": "third-person omniscience, written for monthly serial parts",
     "1847.txt": "nested frame: Lockwood's diary around Nelly Dean's telling",
+    "1855.txt": "third-person historical romance of the 1570s-1580s, with a narrator in the present",
     "1862.txt": "third-person sensation plot, a detective's inquiry and a confession",
     "1865.txt": "third-person dream fantasy for children",
     "1870.txt": "third person in the present tense",
@@ -96,6 +108,15 @@ SCALES = ("word", "paragraph", "passage", "scene")
 # the audit: flashbacks per confidence tier and flash-forwards per novel
 AUDIT_PLAN = {("flashback", 0.6): 3, ("flashback", 0.8): 2, ("flashback", 1.0): 2,
               ("flashforward", 0.6): 1, ("flashforward", 0.8): 1}
+# the audit's rounds: (seed, novels in drawing order). Round 1 is the
+# Weeks 13-14 sample of the first ten novels; round 2 the Weeks 15-16
+# sample of the three added novels. Drawn per round, so adding novels never
+# changes an earlier round's sample.
+AUDIT_ROUNDS = [
+    (1897, ["1805.txt", "1813.txt", "1847.txt", "1862.txt", "1865.txt", "1870.txt", "1877.txt", "1886.txt",
+            "1892.txt", "1897.txt"]),
+    (1826, ["1826.txt", "1837.txt", "1855.txt"]),
+]
 AUDIT_FIELDS = ["item", "filename", "novel", "kind", "confidence", "tense_reversal", "cue", "sustained",
                 "cue_phrases", "in_dialogue", "before", "sentence", "after", "judgment", "note"]
 JUDGMENTS = ("correct", "incorrect", "unclear")
@@ -179,12 +200,33 @@ def novel_profile(conn, filename: str, row: pd.Series, pct: pd.Series) -> dict:
 
 # --- the flashback audit --------------------------------------------------------
 
-def draw_audit_sample(conn, seed: int = 1897) -> int:
-    """Stratified random sample of detections from the ten novels, with a
-    sentence of context either side, for judging by hand."""
+def draw_audit_sample(conn, rounds=None, append: bool = False) -> int:
+    """Stratified random sample of detections, round by round, with a
+    sentence of context either side, for judging by hand. append=True
+    keeps the existing file (and its judgments) and draws only the rounds
+    whose novels it doesn't hold yet. Returns the number of items drawn."""
+    rounds = AUDIT_ROUNDS if rounds is None else rounds
+    old = list(csv.DictReader(open(AUDIT, encoding="utf-8"))) if append and AUDIT.exists() else []
+    held = {r["filename"] for r in old}
+    rows = []
+    for seed, novels in rounds:
+        if append and set(novels) <= held:
+            continue
+        rows += _draw_round(conn, seed, novels)
+    for n, r in enumerate(rows, len(old) + 1):
+        r["item"] = n
+    with open(AUDIT, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, AUDIT_FIELDS)
+        w.writeheader()
+        w.writerows(old + rows)
+    return len(rows)
+
+
+def _draw_round(conn, seed: int, novels: list[str]) -> list[dict]:
     rng = random.Random(seed)
     rows = []
-    for fn, short in DEEP_SET.items():
+    for fn in novels:
+        short = DEEP_SET[fn]
         nid = conn.execute("SELECT id FROM novels WHERE filename = ?", (fn,)).fetchone()[0]
         for (kind, tier), k in AUDIT_PLAN.items():
             cond = "te.confidence BETWEEN 0.55 AND 0.65" if tier == 0.6 else (
@@ -207,13 +249,7 @@ def draw_audit_sample(conn, seed: int = 1897) -> int:
                              "before": " ".join((ctx.get(i - 1) or "").split()),
                              "sentence": " ".join(ctx[i].split()), "after": " ".join((ctx.get(i + 1) or "").split()),
                              "judgment": "", "note": ""})
-    for n, r in enumerate(rows, 1):
-        r["item"] = n
-    with open(AUDIT, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, AUDIT_FIELDS)
-        w.writeheader()
-        w.writerows(rows)
-    return len(rows)
+    return rows
 
 
 def _error_type(r: dict) -> str:
@@ -287,7 +323,7 @@ def fig_fingerprint(profiles: list[dict]):
                      for p in profiles])
     cmap = LinearSegmentedColormap.from_list("div", [BLUE, "#f3f2ee", ORANGE])
     cmap.set_bad("#ffffff")
-    fig, ax = plt.subplots(figsize=(13, 5.6), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(13, 1.6 + 0.4 * len(profiles)), constrained_layout=True)
     im = ax.imshow(np.ma.masked_invalid(grid), cmap=cmap, vmin=0, vmax=100, aspect="auto")
     for i, p in enumerate(profiles):
         for j, c in enumerate(cols):
@@ -307,8 +343,8 @@ def fig_fingerprint(profiles: list[dict]):
     bar = fig.colorbar(im, ax=ax, shrink=0.7, pad=0.01)
     bar.set_label("percentile among the 91 novels", color=INK2)
     bar.outline.set_visible(False)
-    ax.set_title("Temporal fingerprints of the ten novels (cell = the novel's value; colour = where it falls "
-                 "in the corpus; rates per 10k words unless stated)", loc="left", fontsize=10)
+    ax.set_title(f"Temporal fingerprints of the {len(profiles)} novels (cell = the novel's value; "
+                 "colour = where it falls in the corpus; rates per 10k words unless stated)", loc="left", fontsize=10)
     fig.savefig(FIG / "deep_fingerprint.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
@@ -373,19 +409,20 @@ def fig_audit(audit: dict):
 
 
 def export_final(conn, novels) -> int:
-    from .export_figures import export
-    FIG_FINAL.mkdir(parents=True, exist_ok=True)
-    return sum(len(export(conn, fn, out=FIG_FINAL)) for fn in novels)
+    from .export_figures import export_many
+    return len(export_many(conn, list(novels), out=FIG_FINAL))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Phase 4 deep analysis of ten novels")
-    parser.add_argument("--audit-sample", action="store_true", help="draw the flashback audit sample (overwrites)")
+    parser = argparse.ArgumentParser(description="Phase 4 deep analysis of the deep-analysis novels")
+    parser.add_argument("--audit-sample", action="store_true", help="redraw every audit round (overwrites judgments)")
+    parser.add_argument("--audit-extend", action="store_true", help="append audit rounds not yet drawn")
     parser.add_argument("--no-export", action="store_true", help="skip the static SVG/PDF/PNG exports")
     args = parser.parse_args()
     conn = data.connect()
-    if args.audit_sample:
-        print(f"wrote {draw_audit_sample(conn)} items to {AUDIT}; judge them, then re-run without --audit-sample")
+    if args.audit_sample or args.audit_extend:
+        n = draw_audit_sample(conn, append=args.audit_extend)
+        print(f"drew {n} items into {AUDIT}; judge them, then re-run without the audit option")
         return
 
     corpus = corpus_table()
