@@ -24,8 +24,8 @@ import math
 
 import plotly.graph_objects as go
 
-from .data import heading, page_at
-from .style import AXIS, FONT, GRID, INK, INK2, LABEL_COLORS, LABEL_TEXT, MUTED, SURFACE
+from .data import heading, page_at, scene_ref
+from .style import AXIS, CLICK_HINT, FONT, GRID, INK, INK2, LABEL_COLORS, LABEL_TEXT, MUTED, SURFACE
 
 LANES = ["flashbacks", "flash-forwards", "forward jumps", "dates & years", "story time stated", "scenes"]
 EVENT_LANES = {  # data lane -> (axis lane, marker symbol)
@@ -90,11 +90,11 @@ def build_timeline(data: dict, lanes: set | None = None, label_scenes: bool | No
             name=LABEL_TEXT[label], legendgroup="scenes", legendgrouptitle_text="scene duration",
             customdata=[[s["index"] + 1, s["division"] or "-", f"{s['words']:,}", s["jumps"] or 0,
                          format_days(s["story_days"]) or "none stated",
-                         page_at(data["pages"], s["start_word"]) or "-"] for s in group],
+                         page_at(data["pages"], s["start_word"]) or "-", scene_ref(s)] for s in group],
             hovertemplate=("<b>scene %{customdata[0]}</b> (" + label + ")<br>%{customdata[1]}<br>"
                            "%{customdata[2]} words; %{customdata[3]} forward jump(s)<br>"
                            "story time stated: %{customdata[4]}<br>original page: %{customdata[5]}"
-                           "<extra></extra>"),
+                           + CLICK_HINT + "<extra></extra>"),
         ))
 
     # story time stated, at each scene's midpoint; marker area ~ log(days).
@@ -115,9 +115,10 @@ def build_timeline(data: dict, lanes: set | None = None, label_scenes: bool | No
             marker=dict(size=[6 + 3 * math.log10(1 + s["story_days"]) for s in stated],
                         color=INK2, line=dict(color=SURFACE, width=1)),
             name="story time stated (lower bound)", showlegend=False,
-            customdata=[[s["index"] + 1, format_days(s["story_days"]), _story_breakdown(s)] for s in stated],
+            customdata=[[s["index"] + 1, format_days(s["story_days"]), _story_breakdown(s), scene_ref(s)]
+                        for s in stated],
             hovertemplate=("<b>scene %{customdata[0]}</b>: at least %{customdata[1]}<br>"
-                           "%{customdata[2]}<extra></extra>"),
+                           "%{customdata[2]}" + CLICK_HINT + "<extra></extra>"),
         ))
 
     # labelled events
@@ -133,9 +134,10 @@ def build_timeline(data: dict, lanes: set | None = None, label_scenes: bool | No
                         line=dict(color=INK if symbol == "line-ns" else SURFACE, width=1.5)),
             opacity=0.8, name=lane, showlegend=False,
             customdata=[[e["label"], e["excerpt"], e["confidence"],
-                         page_at(data["pages"], e["word"]) or "-"] for e in evs],
+                         page_at(data["pages"], e["word"]) or "-", e["ref"]] for e in evs],
             hovertemplate=(f"<b>{lane}</b>: %{{customdata[0]}}<br>confidence %{{customdata[2]:.1f}}; "
-                           "original page %{customdata[3]}<br><i>%{customdata[1]}</i><extra></extra>"),
+                           "original page %{customdata[3]}<br><i>%{customdata[1]}</i>" + CLICK_HINT
+                           + "<extra></extra>"),
         ))
 
     title = heading(data, "narrative timeline")

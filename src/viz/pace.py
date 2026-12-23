@@ -25,8 +25,8 @@ import statistics
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from .data import heading
-from .style import AXIS, BLUE, FONT, GRID, INK, INK2, LABEL_COLORS, LABEL_TEXT, MUTED, SURFACE, YELLOW
+from .data import heading, scene_ref
+from .style import AXIS, BLUE, CLICK_HINT, FONT, GRID, INK, INK2, LABEL_COLORS, LABEL_TEXT, MUTED, SURFACE, YELLOW
 from .timeline import LABEL_ORDER, format_days
 
 SMOOTH_PASSAGES = 9  # rolling window, about 1,800 words
@@ -73,14 +73,14 @@ def build_pace(data: dict) -> go.Figure:
             xs += [a, b, None]
             ys += [s["pace"], s["pace"], None]
             c = [s["index"] + 1, s["division"] or "-", f"{s['words']:,}", format_days(s["story_days"]),
-                 round(s["pace"], 2)]
+                 round(s["pace"], 2), scene_ref(s)]
             custom += [c, c, c]
         fig.add_trace(go.Scatter(
             x=xs, y=ys, mode="lines", line=dict(color=LABEL_COLORS[label], width=5),
             name=LABEL_TEXT[label], legendgroup=label, customdata=custom,
             hovertemplate=("<b>scene %{customdata[0]}</b> (" + label + ")<br>%{customdata[1]}<br>"
                            "%{customdata[3]} told in %{customdata[2]} words<br>"
-                           "= %{customdata[4]} story days per 1,000 words<extra></extra>"),
+                           "= %{customdata[4]} story days per 1,000 words" + CLICK_HINT + "<extra></extra>"),
         ), row=1, col=1)
     if median:
         fig.add_hline(y=median, line=dict(color=MUTED, width=1, dash="dot"), row=1, col=1)

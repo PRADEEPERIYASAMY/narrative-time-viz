@@ -23,6 +23,12 @@ options, and what the view shows); and a content area with a large title,
 summary cards, and the chart on a card. Styles are in src/assets/dashboard.css,
 which Dash loads automatically.
 
+Back to the text (Weeks 15-16): every mark carries the sentence it came
+from. Hovering shows the database's values; clicking shows the sentence in
+its paragraph, with its cue words marked, chapter, and original page, under
+the chart; and /read/<novel>?s=<sentence> serves the whole chapter at that
+sentence (viz/reader.py), which saves as PDF from the browser.
+
 Zoom and pan are Plotly's (drag to zoom, double-click to reset); Export
 saves the current view as SVG, PDF, or PNG at publication size. A link can
 open a given novel and view directly, for teaching:
@@ -32,11 +38,12 @@ comparative view was dropped at the Weeks 11-12 supervisor meeting.)
 Reads corpus.db read-only, so it can run while the engine is writing.
 """
 import argparse
-from urllib.parse import parse_qs
+import json
+from urllib.parse import parse_qs, quote
 
 from dash import Dash, Input, Output, State, ctx, dcc, html
 
-from .viz import data, flashback_map, pace, timeline
+from .viz import data, flashback_map, pace, reader, timeline
 from .viz.data import pretty_author, pretty_title
 
 VIEWS = {"timeline": "Timeline", "pace": "Pace & Density", "flashbacks": "Flashback Map"}
@@ -151,8 +158,11 @@ content = html.Main(className="content", children=[
                     type="circle", color="#0071e3", delay_show=400,
                     overlay_style={"visibility": "visible", "opacity": 0.45}),
     ]),
-    html.P("Drag across the chart to zoom, double-click to reset, and hover any mark to read the sentence "
-           "behind it. Heuristic detections, not ground truth.", className="footnote"),
+    # back to the text: a click on any mark shows its sentence in context
+    # assets/source_panel.js scrolls this into view when a click fills it
+    html.Section(id="source", className="card source-card"),
+    html.P("Drag across the chart to zoom, double-click to reset, hover any mark for its data, and click it to "
+           "read the sentence in the novel. Heuristic detections, not ground truth.", className="footnote"),
 ])
 
 app = Dash(__name__, title="Narrative Time", update_title=None)
@@ -208,9 +218,11 @@ def _on_screen(fig):
     trim = top - max(top - 40, 24)
     # take the title's space off the top and off the height together, so
     # everything placed relative to the plot area (legend, notes) keeps its room
+    # hoverdistance: a mark picks up the cursor from 20 px away, so small
+    # triangles and dots are easy to hover and click
     fig.update_layout(title_text="", paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
                       font_family=APP_FONT, margin_t=top - trim, height=(fig.layout.height or 450) - trim,
-                      hoverlabel=dict(font_family=APP_FONT))
+                      hoverlabel=dict(font_family=APP_FONT), hoverdistance=20)
     return fig
 
 
@@ -241,6 +253,95 @@ def export(_svg, _pdf, _png, view, filename, confidence, lanes, scale):
     fig, _ = _figure(view, filename, confidence, lanes, scale)
     body = fig.to_image(format=fmt, **EXPORT_SIZE[view], scale=2 if fmt == "png" else 1)
     return dcc.send_bytes(body, f"{filename.removesuffix('.txt')}_{view}.{fmt}")
+
+
+# --- back to the text ----------------------------------------------------------
+
+SOURCE_HINT = [html.Div("From the text", className="source-title"),
+               html.P("Click any mark in the chart (an event, a scene, a story-time dot) to read the sentence it "
+                      "came from, in its paragraph, with the cue words marked. Hovering shows the database's "
+                      "values; the text lets you check them.", className="source-empty")]
+
+
+def _reader_href(filename: str, sentence=None, cue: str = "", division=None) -> str:
+    if sentence is not None:
+        return f"/read/{quote(filename)}?s={sentence}&c={quote(cue)}#s{sentence}"
+    return f"/read/{quote(filename)}?d={division}"
+
+
+def source_panel(filename: str, ref: dict) -> list:
+    """The clicked mark's sentence in context, and a link to the chapter."""
+    if ref.get("s") is None:
+        if ref.get("d") is None:
+            return SOURCE_HINT
+        chapter = data.chapter_text(conn, filename, division_id=ref["d"])
+        return [html.Div("From the text", className="source-title"),
+                html.P(f"This scene states no dated or quantified story time, so there is no single sentence "
+                       f"behind it. Read the whole of {chapter['chapter'] or 'the text'} instead.",
+                       className="source-empty"),
+                html.A(f"Open {chapter['chapter'] or 'the text'} ↗", href=_reader_href(filename, division=ref["d"]),
+                       target="_blank", className="button")]
+    src = data.source(conn, filename, ref["s"], ref.get("c", ""))
+    facts = [src["chapter"] or "no chapter",
+             f"original page {src['page']}" if src["page"] else None,
+             f"sentence {src['sentence_in_chapter']} of {src['chapter_sentences']} in the chapter",
+             f"paragraph {src['paragraph_in_chapter']}" if src["paragraph_in_chapter"]
+             else "passage (this transcription lost its paragraphs)",
+             f"{src['position_pct']:g}% into the novel"]
+    sentences = []
+    for x in src["context"]:
+        if x["target"]:
+            pieces = [html.Strong(t, className="cue") if is_cue else t for t, is_cue in x["spans"]]
+            sentences.append(html.Mark(pieces, className="target"))
+        else:
+            sentences.append(html.Span(x["text"]))
+        sentences.append(" ")
+    return [
+        html.Div(className="source-head", children=[
+            html.Div("From the text", className="source-title"),
+            html.Div([html.Span(f, className="chip") for f in facts if f], className="chips"),
+        ]),
+        html.Blockquote(sentences, className="source-text"),
+        html.Div(className="source-actions", children=[
+            html.Span(["cue: ", html.Strong(src["cue"])] if src["cue"] else "no cue phrase",
+                      className="source-cue"),
+            html.A("Open the chapter at this sentence ↗", href=_reader_href(filename, src["sentence"], src["cue"]),
+                   target="_blank", className="button"),
+        ]),
+    ]
+
+
+@app.callback(Output("source", "children"), Input("figure", "clickData"), Input("novel", "value"),
+              Input("view", "value"))
+def show_source(click, filename, _view):
+    if ctx.triggered_id != "figure" or not click:
+        return SOURCE_HINT
+    custom = click["points"][0].get("customdata")
+    if not isinstance(custom, list) or not custom or not isinstance(custom[-1], str):
+        return SOURCE_HINT
+    try:
+        ref = json.loads(custom[-1])
+    except ValueError:
+        return SOURCE_HINT
+    return source_panel(filename, ref) if isinstance(ref, dict) else SOURCE_HINT
+
+
+@app.server.route("/read/<filename>")
+def read(filename):
+    """The reading page: a whole chapter, scrolled to one sentence."""
+    from flask import abort, request
+    if filename not in BY_FILE:
+        abort(404)
+    try:
+        sentence = int(request.args["s"]) if "s" in request.args else None
+        division = int(request.args["d"]) if "d" in request.args else None
+    except ValueError:
+        abort(400)
+    try:
+        chapter = data.chapter_text(conn, filename, division_id=division, sentence_index=sentence)
+    except KeyError:
+        abort(404)
+    return reader.render(chapter, sentence, request.args.get("c", ""))
 
 
 def main():

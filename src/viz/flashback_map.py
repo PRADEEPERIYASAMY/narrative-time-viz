@@ -19,8 +19,8 @@ Three rows on the novel's length:
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from .data import heading
-from .style import AXIS, BLUE, FONT, GRID, INK, INK2, MUTED, NEUTRAL, ORANGE, SURFACE
+from .data import heading, scene_ref
+from .style import AXIS, BLUE, CLICK_HINT, FONT, GRID, INK, INK2, MUTED, NEUTRAL, ORANGE, SURFACE
 
 BINS = 100
 SCALES = ("word", "paragraph", "passage", "scene")
@@ -74,19 +74,20 @@ def build_flashback_map(data: dict, scale: str = "scene", min_confidence: float 
                 name=f"{lane}, {state} at {scale} scale", legendgroup=kind,
                 customdata=[[e["cues"], e["confidence"], e["excerpt"],
                              *("yes" if e["visible"][lv] == 1 else "no" if e["visible"][lv] == 0 else "n/a"
-                               for lv in SCALES)] for e in group],
+                               for lv in SCALES), e["ref"]] for e in group],
                 hovertemplate=(f"<b>{lane[:-1]}</b> ({state} at {scale} scale)<br>cue: %{{customdata[0]}}; "
                                "confidence %{customdata[1]:.1f}<br>visible at word %{customdata[3]}, paragraph "
                                "%{customdata[4]}, passage %{customdata[5]}, scene %{customdata[6]}<br>"
-                               "<i>%{customdata[2]}</i><extra></extra>"),
+                               "<i>%{customdata[2]}</i>" + CLICK_HINT + "<extra></extra>"),
             ), row=2, col=1)
 
     for k, s in enumerate(data["scenes"]):
         fig.add_trace(go.Bar(
             y=["scenes"], x=[100 * s["words"] / total], base=[100 * s["start_word"] / total], orientation="h",
             marker=dict(color=NEUTRAL if k % 2 else "#ecebe6", line=dict(color=SURFACE, width=1)),
-            showlegend=False, customdata=[[s["index"] + 1, s["division"] or "-", s["label"]]],
-            hovertemplate="scene %{customdata[0]} (%{customdata[2]})<br>%{customdata[1]}<extra></extra>",
+            showlegend=False, customdata=[[s["index"] + 1, s["division"] or "-", s["label"], scene_ref(s)]],
+            hovertemplate=("scene %{customdata[0]} (%{customdata[2]})<br>%{customdata[1]}" + CLICK_HINT
+                           + "<extra></extra>"),
         ), row=3, col=1)
 
     hi = [e for e in events if e["kind"] == "flashback" and e["confidence"] >= min_confidence]
