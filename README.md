@@ -13,7 +13,7 @@ A graduate assistantship project supervised by Dr. Shawna Ross
 |---|---|
 | **Engine** | rule-based detectors (no trained models) for tense shifts, temporal cues, scene boundaries, scene duration, flashbacks and flash-forwards, each with a confidence score; every event compared across five scales (word, paragraph, passage, scene, page) |
 | **Event log** | 344,378 events in SQLite, one row per detection, each with the reason it fired |
-| **Views** | an interactive dashboard with the three views (timeline, pace & density, flashback map) for any novel, exportable as SVG, PDF, or PNG |
+| **Views** | an interactive dashboard with the three views (timeline, pace & density, flashback map) for any novel, exportable as SVG, PDF, or PNG; every mark links back to its sentence in the novel |
 | **Deep analysis** | 13 novels, one from every decade, analysed in full; *Pride and Prejudice* in depth |
 | **Validation** | hand audits: 130 cue detections, 102 flashback detections, and *Pride and Prejudice*'s whole calendar (58 sentences) |
 
@@ -53,8 +53,12 @@ python -m src.dashboard            # open http://127.0.0.1:8050 (Ctrl+C to stop)
 
 - **Choose a view and a novel.** Choose the view in the toolbar and a
   novel in the sidebar (type a title, author, or year).
-- **Explore.** Drag to zoom, double-click to reset, and hover any mark
-  for the sentence behind it.
+- **Explore.** Drag to zoom and double-click to reset.
+- **Check a mark against the novel.** Hovering a mark shows the database's
+  values. Clicking it shows the sentence it came from, in its paragraph,
+  with the cue words marked, the chapter, and the original page where
+  known. "Open the chapter at this sentence" opens a reading page for the
+  whole chapter, which can be saved as a PDF.
 - **Export.** Export saves the current view as SVG, PDF, or PNG.
 - **Link directly.** A link can open a novel and view:
   `http://127.0.0.1:8050/?novel=1813.txt&view=flashbacks`. Use
@@ -90,7 +94,7 @@ python -m src.export_figures            # publication set     -> reports/figures
 python -m src.build_docs                # figure index + PDFs -> docs/figures.md, docs/pdf/
 
 # checks
-pytest tests/                           # 81 tests
+pytest tests/                           # 87 tests
 python -m ruff check src tests          # lint (pip install ruff)
 ```
 
@@ -115,14 +119,15 @@ src/
   analyze_temporal.py, verify_phase2.py              run and check the engine
   analyze_temporal_corpus.py, compare_middle_scale.py, analyze_gender_time.py, analyze_pace.py
                                                      corpus-level analyses
-  viz/                                               Phase 3: data layer, three views, palette
+  viz/                                               Phase 3: data layer, three views, palette,
+                                                     reader.py (a chapter, at a sentence)
   dashboard.py, assets/dashboard.css                 the interactive dashboard
   export_figures.py, plot_phase2.py                  static figures
   deep_analysis.py                                   Phase 4: the 13 novels and the flashback audit
   pride_and_prejudice.py                             the in-depth calendar study
   build_docs.py                                      figure index and PDF documents
   import_supplemental.py                             prepare a Project Gutenberg novel
-tests/                                               81 tests, no corpus needed
+tests/                                               87 tests, no corpus needed
 docs/                                                methodology, case studies, studies, PDFs
 reports/
   weeks-NN-NN.md                                     biweekly reports
@@ -141,7 +146,7 @@ reports/
 | At least 3 visualization types | **Met**: timeline, pace & density, flashback map |
 | Interactive dashboard for any novel | **Met** |
 | 5-10 novels with complete, publication-quality outputs | **Met**: 13 (10, plus the three decades the supervisor asked for) |
-| Code documented and reproducible from scratch | **Met**: commands above; 81 tests; lint clean |
+| Code documented and reproducible from scratch | **Met**: commands above; 87 tests; lint clean |
 | Methodology document | **Met**: [docs/methodology.md](docs/methodology.md), final version |
 | Supplemental corpus, 10-20 novels (SOW Draft 1) | **Ready to receive**: the texts are due from Dr. Ross in January 2027; `src/import_supplemental.py` prepares them |
 | Comparative view (optional) | Dropped at the Weeks 11-12 supervisor meeting |

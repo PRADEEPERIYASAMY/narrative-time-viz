@@ -9,7 +9,7 @@ The SOW's fifteen weeks end here. Phase 4's last deliverables are final:
 - the methodology document;
 - the case studies;
 - a clean README;
-- a codebase with 81 tests.
+- a codebase with 87 tests.
 
 The Weeks 13-14 supervisor meeting added four items, and each is done:
 
@@ -17,7 +17,7 @@ The Weeks 13-14 supervisor meeting added four items, and each is done:
 |---|---|
 | "in depth analysis of the missing [decades] … 1830s *Oliver Twist*; 1820s *The Last Man* (1826); 1850s *Westward Ho!* (1855)" | The three novels are fully analysed, audited, and written up. **The deep-analysis set now has 13 novels, one or more from every decade of the century.** |
 | "*Pride and Prejudice*" | An in-depth study, [`docs/pride_and_prejudice.md`](../docs/pride_and_prejudice.md): the novel's whole calendar rebuilt by hand from its own dates, and the engine measured against it. |
-| "direct link to pdf instead of db data" | Every result now opens without the database or the dashboard. There are PDFs of all documents, and a [figure index](../docs/figures.md) links each novel's final figures as PDFs. In the PDFs every link goes straight to the file on GitHub. |
+| "direct link to pdf instead of db data" | **Every mark in the dashboard now leads back to the text.** Hovering still shows the database's values. Clicking shows the sentence the mark came from, in its paragraph, with the cue words marked, its chapter, and its original page where the pagination is reliable. A link opens the whole chapter at that sentence, and that page saves as a PDF. A human can now check any detection against the novel in two clicks. The documents are also PDFs now, with direct links to every figure. |
 | "no gender thing needed (really complex problem)" | The gender analysis is archived: no further work or claims, and its open items are closed. Its code stays, because its per-novel table supplies narration measures the other analyses use. |
 
 Two findings from the new work change what the project can claim:
@@ -67,7 +67,7 @@ flowchart LR
     A["github.com/PRADEEPERIYASAMY/narrative-time-viz"] --> B["src/ pipeline,<br/>temporal/ engine,<br/>viz/ + dashboard"]
     A --> P4["deep_analysis.py (13 novels)<br/>pride_and_prejudice.py<br/>build_docs.py<br/>import_supplemental.py"]
     A --> DOC["docs/<br/>methodology, case studies,<br/>P&amp;P study, figure index,<br/>corpus notes, pdf/"]
-    A --> D["tests/<br/>81 tests"]
+    A --> D["tests/<br/>87 tests"]
     A --> E["reports/<br/>reports, data, figures"]
     B -.regenerates.-> F[("data/processed/corpus.db<br/>not committed")]
 ```
@@ -87,6 +87,9 @@ adds:
 | 69 | `docs: final methodology, 13 case studies, P&P study, PDFs` | `docs/` |
 | 70 | `docs: biweekly progress report for Weeks 15-16` | `reports/weeks-15-16.md`, `reports/figures/weeks-15-16/` |
 | 71 | `docs: final README` | `README.md` |
+| 72 | `feat: every mark leads back to its sentence in the text` | `src/viz/data.py`, `src/viz/reader.py`, `src/viz/style.py`, `src/viz/timeline.py`, `src/viz/pace.py`, `src/viz/flashback_map.py`, `src/dashboard.py`, `src/assets/dashboard.css`, `src/assets/source_panel.js` |
+| 73 | `test: back-to-the-text tests` | `tests/test_source.py` |
+| 74 | `docs: back to the text in the report, methodology, README, PDFs` | `reports/weeks-15-16.md`, `reports/figures/weeks-15-16/`, `docs/methodology.md`, `docs/pdf/`, `README.md` |
 
 ### Thirteen novels: every decade
 
@@ -152,10 +155,53 @@ The coding (`reports/data/pp_calendar.csv`) is a small gold standard of
 one novel's time. Any future version of the engine can be re-scored
 against it by running the same script.
 
-### Direct links and PDFs (`build_docs.py`)
+### Back to the text: every mark leads to its sentence (`viz/data.py`, `viz/reader.py`)
 
-The meeting's "direct link to pdf instead of db data" asked that results
-open without the database. `build_docs.py`:
+The meeting's "direct link to pdf instead of db data" asked for each data
+point to lead to its place in the novel, as well as its database values,
+so that a person can verify it. Before, every hover showed only what the
+database held: a confidence, a cue, the first 180 characters of a
+sentence. Now both are there.
+
+![A clicked flashback, back in the text](figures/weeks-15-16/dashboard_source.png)
+
+| Where | What it shows |
+|---|---|
+| **Hover** (unchanged) | the database's values, plus a grey hint to click the mark (a hover label vanishes with the cursor, so the hint names the mark, and marks pick up the cursor from 20 px away) |
+| **Click → source panel**, under the chart, which scrolls into view | the sentence in its **paragraph** (or, in the 27 novels whose transcription lost its paragraphs, a window of five sentences either side, labelled "passage"), never crossing a chapter boundary; the sentence highlighted and its **cue words** marked; the **chapter**, the **sentence's number in the chapter**, the **paragraph's number**, the **original page** where pagination is reliable, and the position in the novel |
+| **"Open the chapter at this sentence"** | a reading page (`/read/<novel>?s=<sentence>`) with the whole chapter in paragraphs, every sentence numbered, the target highlighted and centred, previous/next chapter, and **Save as PDF** |
+
+![The reading page](figures/weeks-15-16/reader_page.png)
+
+Every kind of mark carries its reference:
+- **events** (flashbacks, flash-forwards, jumps, dates) lead to their own
+  sentence;
+- **scenes, story-time dots, and pace steps** lead to the first sentence
+  whose date or quantified cue gave the scene its story time, with all of
+  that scene's cues listed. A scene that states none opens its chapter.
+
+The design records the sentence in each mark (`customdata`), so nothing
+is recomputed on a click. The context comes straight from the database's
+own offsets: each sentence's place in the cleaned text, its chapter, and
+its page.
+
+Checked in the browser on four marks:
+- a *Pride and Prejudice* flashback (chapter 36, "recalled", in Elizabeth's
+  rereading of Darcy's letter);
+- a *Fleetwood* date (original page 82, paragraph 46);
+- a *Lady Audley's Secret* paragraph;
+- a *Lady Audley's Secret* pace step.
+
+The last one shows at once what the click is for. That scene's story time
+comes from "he had married a second wife three months after his
+fifty-fifth birthday": backstory, not time passing in the scene. That kind
+of error took a database query to find before. Now it takes a click.
+
+### The documents, as PDFs with direct links (`build_docs.py`)
+
+
+Alongside the dashboard, the written results also open without the
+database or the code. `build_docs.py`:
 - writes [`docs/figures.md`](../docs/figures.md), an index linking each of
   the 13 novels' final figures as PDF, SVG, and PNG, plus every study
   figure;
@@ -201,7 +247,7 @@ the real texts in hand.
 
 ### Test coverage
 
-6 new tests this period, and one updated, for 81 in the suite:
+12 new tests this period, and one updated, for 87 in the suite:
 
 | Phase | Tests |
 |---|---|
@@ -209,7 +255,7 @@ the real texts in hand.
 | Phase 2 | 48 |
 | Phase 3 | 8 |
 | Phase 4 | 11 |
-| Weeks 15-16 | 5 |
+| Weeks 15-16 | 11 |
 
 All pass, and lint is clean. The new tests:
 
@@ -222,6 +268,12 @@ All pass, and lint is clean. The new tests:
 | `test_present_line_keeps_the_latest_anchor_per_chapter` | one present per chapter; looks back don't move it |
 | `test_audit_rounds_cover_the_set_once` | every deep-analysis novel is audited in exactly one round |
 | `test_deep_set_meets_the_sow` (updated) | 5-13 novels; every decade of the century represented |
+| `test_a_reference_round_trips` | a mark's sentence reference; a scene's first cue sentence, or its chapter |
+| `test_cue_words_are_marked_in_the_sentence` | cue phrases found in the sentence, any case, any spacing |
+| `test_the_sentence_comes_back_in_its_paragraph` | the paragraph only; its number, the chapter, the sentence's place in it, the original page |
+| `test_without_paragraphs_a_window_that_stays_in_the_chapter` | a passage window, never across a chapter boundary |
+| `test_the_reading_page_shows_the_chapter_and_marks_the_sentence` | the chapter in paragraphs, the target and its cue marked, previous/next chapter, Save as PDF |
+| `test_the_reading_page_escapes_the_text` | novel text can never inject markup into the page |
 
 ## What was done
 
@@ -231,7 +283,10 @@ All pass, and lint is clean. The new tests:
 - **Studied *Pride and Prejudice* in depth**: hand-coded all 58 dated
   sentences, rebuilt the story calendar, and measured the engine's story
   time, recall, and reach against it.
-- **Made every result readable without the database**: a figure index
+- **Linked every mark in the dashboard back to its sentence in the
+  novel**: a source panel on click (paragraph, chapter, page, cue words)
+  and a reading page for the chapter, with Save as PDF.
+- **Made every written result readable without the database**: a figure index
   with direct links, PDFs of every document, direct GitHub links in the
   PDFs, and PDF links at the head of each case study.
 - **Archived the gender analysis**, as agreed at the meeting.
@@ -246,9 +301,19 @@ All pass, and lint is clean. The new tests:
 - **Made static export faster and sturdier**, and gave the figures
   readers' titles.
 - **Prepared the supplemental-corpus path** (`import_supplemental.py`).
-- **Added 6 tests** and updated one; all 81 pass, and lint is clean.
+- **Added 12 tests** and updated one; all 87 pass, and lint is clean.
 
 ## Decisions made
+
+- **The text, not a scanned page.** HUM19UK holds plain text, not images
+  of the original editions, and only 5 of its novels have reliable page
+  numbers. So a mark links to the sentence in the corpus text, and gives
+  the original page number where it is known, rather than to a page scan
+  that doesn't exist. The reading page prints and saves as a PDF, with the
+  highlight kept, for anyone who needs a copy.
+- **Both the data and the text.** The hover keeps the database's values,
+  and the click adds the text. Verification means comparing the two, so
+  neither replaces the other.
 
 - **Thirteen novels, not ten.** The supervisor asked for the three missing
   decades, and they were added rather than swapped in. The ten already
@@ -285,7 +350,7 @@ All pass, and lint is clean. The new tests:
 | Methodology: each detection method and its limitations | **Done**, with measured precision (102 items) and recall (*Pride and Prejudice*) |
 | Methodology: how to reproduce results | **Done** |
 | Methodology: recommendations for future work | **Done**, re-ranked on the new evidence |
-| Code cleanup, basic testing, clean README | **Done**: 81 tests, lint clean, README rewritten |
+| Code cleanup, basic testing, clean README | **Done**: 87 tests, lint clean, README rewritten |
 
 | Phase 4 deliverable | Status |
 |---|---|
@@ -526,7 +591,7 @@ python -m src.deep_analysis --audit-extend   # only if a new round is defined (k
 python -m src.deep_analysis                  # profiles, audit scores, 117 final figures
 python -m src.pride_and_prejudice            # the calendar study and its two figures
 python -m src.build_docs                     # docs/figures.md and docs/pdf/*.pdf
-pytest tests/                                # 81 tests
+pytest tests/                                # 87 tests
 python -m ruff check src tests
 ```
 

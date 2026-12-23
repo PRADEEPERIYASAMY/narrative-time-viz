@@ -436,6 +436,20 @@ Plotly figure, so the dashboard and the batch exporter draw the same thing:
 The palette was validated for colour-vision deficiency. Orange always means
 the past and blue the future. Untimed scenes are blank, not zero.
 
+**Back to the text (Weeks 15-16).** Every mark carries the number of the
+sentence it came from.
+- **Hover** shows the database's values.
+- **Click** shows the sentence in its paragraph, or in a five-sentence
+  window where the transcription lost its paragraphs, with the cue words
+  marked, plus its chapter and its original page where pagination is
+  reliable.
+- **"Open the chapter at this sentence"** opens a reading page that
+  prints or saves as PDF.
+
+Scenes and pace steps lead to the sentence whose date or quantified cue
+gave them their story time. The figures are therefore checkable, not just
+readable: §4.3's checks take one click each.
+
 ---
 
 ## 3. Corpus-level analyses and how far to trust them
@@ -572,7 +586,7 @@ python -m src.export_figures
 python -m src.dashboard                 # http://127.0.0.1:8050
 
 # checks
-pytest tests/                           # 81 tests
+pytest tests/                           # 87 tests
 python -m ruff check src tests          # lint (pip install ruff)
 ```
 
@@ -660,5 +674,6 @@ In order of the value they would add:
 | hand audits | `reports/data/flashback_audit.csv` (102 items), `reports/data/pp_calendar.csv` (58 items); archived: `gender_precision_audit.csv` |
 | final figures | `reports/figures/phase4/` (13 novels × 3 views × SVG/PDF/PNG), indexed with direct links in `docs/figures.md` |
 | the documents as PDF | `docs/pdf/` (`python -m src.build_docs`) |
+| a mark's sentence in context | `viz/data.py` (`source`, `chapter_text`), `viz/reader.py`; in the dashboard, click any mark |
 | supplemental novels | `src/import_supplemental.py` → `data/raw/_supplemental/` |
 | the history of every decision | `reports/weeks-*.md` |
